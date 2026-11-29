@@ -11,6 +11,7 @@
     "db:migrate": "node --env-file=.env db/migrate.mjs",
     "db:seed": "node --env-file=.env db/migrate.mjs --seed",
     "db:demo": "node --env-file=.env db/migrate.mjs --demo",
+    "db:verifier": "node --env-file=.env --import tsx db/verifier.mjs",
     "db:generate-seed": "node db/generate-seed.mjs",
     "admin:creer": "node --env-file=.env --import tsx db/creer-admin.mjs",
     "api:dev": "node --env-file=.env --import tsx server/dev.ts",
@@ -25,6 +26,7 @@
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.6.2",
     "sharp": "^0.35.5",
+    "ws": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -33,6 +35,7 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
+    "@types/ws": "^8.18.2",
     "@vercel/node": "^28.0.0",
     "@vitejs/plugin-react": "^4.4.1",
     "esbuild": "^0.28.2",

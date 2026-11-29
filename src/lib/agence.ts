@@ -38,7 +38,7 @@ export const PERMISSIONS: Record<Module, RoleAgence[]> = {
   journal: ["admin", "finance"],
 };
 
-export type CanalInvitation = "SMS" | "E-mail";
+export type CanalInvitation = "WhatsApp";
 export type StatutMembre = "invite" | "actif" | "revoque";
 
 export interface Membre {
@@ -134,7 +134,7 @@ export interface SignalementAgence {
 export interface Modele {
   id: string;
   nom: string;
-  canal: "SMS" | "WhatsApp" | "E-mail";
+  canal: "WhatsApp" | "E-mail";
   texte: string;
 }
 
@@ -243,13 +243,13 @@ export interface InvitationEnvoyee {
   expireLe: string;
   canaux: CanalInvitation[];
 }
-export async function inviterMembre(p: { nom: string; tel: string; email?: string; role: RoleAgence; canaux: CanalInvitation[] }) {
+export async function inviterMembre(p: { nom: string; tel: string; email?: string; role: RoleAgence }) {
   const r = await api.post<InvitationEnvoyee>("/agence/equipe/inviter", p);
   await rafraichirAgence();
   return r;
 }
-export async function renvoyerInvitation(id: string, canaux?: CanalInvitation[]) {
-  const r = await api.post<InvitationEnvoyee>(`/agence/equipe/${id}/renvoyer`, canaux ? { canaux } : {});
+export async function renvoyerInvitation(id: string) {
+  const r = await api.post<InvitationEnvoyee>(`/agence/equipe/${id}/renvoyer`, {});
   await rafraichirAgence();
   return r;
 }

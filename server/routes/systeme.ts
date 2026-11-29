@@ -64,12 +64,12 @@ async function tachesPlanifiees() {
   // 2. Liste d'attente : rappels J-30 et J-7 avant la libération (10.3)
   for (const jours of [30, 7]) {
     const r = await db.query<any>(
-      `SELECT a.id, a.ref, a.disponible_le, q.nom AS quartier, a.slug, w.canal, u.tel, u.id AS uid
+      `SELECT a.id, a.ref, a.disponible_le, q.nom AS quartier, a.slug, u.tel, u.id AS uid
          FROM annonces a JOIN biens b ON b.id = a.bien_id JOIN quartiers q ON q.id = b.quartier_id
          JOIN liste_attente w ON w.annonce_id = a.id JOIN utilisateurs u ON u.id = w.utilisateur_id
         WHERE a.statut = 'louee' AND a.disponible_le = (now() AT TIME ZONE 'Africa/Porto-Novo')::date + $1::int`, [jours]);
     for (const x of r.rows)
-      await notifier({ modele: "liberation", tel: x.tel, utilisateurId: x.uid, canal: x.canal, dedup: `attente-j${jours}-${x.id}-${x.uid}`,
+      await notifier({ modele: "liberation", tel: x.tel, utilisateurId: x.uid, dedup: `attente-j${jours}-${x.id}-${x.uid}`,
         vars: { ref: x.ref, quartier: x.quartier, date: dateBJ(x.disponible_le), lien: `${config.appUrl}/annonce/${x.slug}` } });
     bilan[`rappels_j${jours}`] = r.rows.length;
   }

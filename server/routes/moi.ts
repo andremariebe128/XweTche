@@ -7,7 +7,7 @@ import { del, erreur, get, post, put } from "../http.js";
 import { notifier } from "../notifier.js";
 import { OPERATEURS, OPERATEUR_CODE, TYPES, iso, param, prenomInitiale, tiret } from "../referentiel.js";
 
-// Date et heure « du Bénin » (UTC+1) pour les SMS
+// Date et heure « du Bénin » (UTC+1) pour les messages
 export function dateBJ(d: Date | string) {
   const x = new Date(new Date(d).getTime() + 3600_000);
   return `${String(x.getUTCDate()).padStart(2, "0")}/${String(x.getUTCMonth() + 1).padStart(2, "0")}`;
@@ -72,7 +72,7 @@ export async function etatUtilisateur(u: Utilisateur) {
     alertes: alertes.rows.map((a) => ({
       id: a.id,
       resume: [a.type ? TYPES[a.type] : "Tous types", a.quartier ?? "Tous quartiers", a.budget_max ? `jusqu'à ${formatFCFA(a.budget_max)}` : null].filter(Boolean).join(" · "),
-      canal: a.canal === "whatsapp" ? "WhatsApp" : "SMS",
+      canal: "WhatsApp",
     })),
     biens,
   };
@@ -136,13 +136,13 @@ post("/alertes", async (c) => {
   const u = await exigerUtilisateur(c);
   const b = await c.body(z.object({
     quartier: z.string().max(80).optional(), type: z.string().max(30).optional(), budget: z.number().int().positive().max(100_000_000).optional(),
-    canal: z.string().transform((x) => x.toLowerCase()).pipe(z.enum(["sms", "whatsapp"])).default("sms"), tel: z.string().max(20).optional(),
+    tel: z.string().max(20).optional(),
   }));
   const type = b.type && b.type in TYPES ? b.type : null;
   const r = await un<{ id: string }>(
     db, `INSERT INTO alertes_recherche (utilisateur_id, quartier_id, type, budget_max, canal, tel)
-         VALUES ($1, (SELECT id FROM quartiers WHERE nom = $2 LIMIT 1), $3::type_bien, $4, $5::canal_message, $6) RETURNING id`,
-    [u.id, b.quartier ?? null, type, b.budget ?? null, b.canal, (b.tel ?? u.tel).replace(/\D/g, "")]);
+         VALUES ($1, (SELECT id FROM quartiers WHERE nom = $2 LIMIT 1), $3::type_bien, $4, 'whatsapp', $5) RETURNING id`,
+    [u.id, b.quartier ?? null, type, b.budget ?? null, (b.tel ?? u.tel).replace(/\D/g, "")]);
   return { id: r!.id };
 });
 del("/alertes/:id", async (c) => {
@@ -152,10 +152,9 @@ del("/alertes/:id", async (c) => {
 
 post("/annonces/:ref/attente", async (c) => {
   const u = await exigerUtilisateur(c);
-  const b = await c.body(z.object({ canal: z.string().transform((x) => x.toLowerCase()).pipe(z.enum(["sms", "whatsapp"])).default("sms") }));
   const a = await un<{ id: string; statut: string }>(db, "SELECT id, statut FROM annonces WHERE ref = $1", [c.params.ref]);
   if (!a || !["louee", "liberee", "reservee"].includes(a.statut)) throw erreur(409, "Ce logement est disponible : vous pouvez réserver une visite.");
-  await db.query("INSERT INTO liste_attente (annonce_id, utilisateur_id, canal) VALUES ($1,$2,$3::canal_message) ON CONFLICT DO NOTHING", [a.id, u.id, b.canal]);
+  await db.query("INSERT INTO liste_attente (annonce_id, utilisateur_id, canal) VALUES ($1,$2,'whatsapp') ON CONFLICT DO NOTHING", [a.id, u.id]);
 });
 
 // ----------------------------------------------------------------------------- Visites (LOC-05, LOC-06)

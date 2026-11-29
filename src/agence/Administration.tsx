@@ -1,4 +1,4 @@
-import { Check, Copy, Link2, Mail, MessageSquareText, Plus, RotateCcw, Trash2, UserPlus, UserX } from "lucide-react";
+import { Check, Copy, Link2, Plus, RotateCcw, Trash2, UserPlus, UserX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Feuille } from "../components/Feuille";
@@ -18,7 +18,6 @@ import {
   traiterSignalement,
   useAgence,
   useMembre,
-  type CanalInvitation,
   type InvitationEnvoyee,
   type Membre,
   type Module,
@@ -340,7 +339,7 @@ export function Messages() {
   const longueur = apercu.length;
 
   return (
-    <PageBO titre="Modèles de messages" intro="SMS, WhatsApp et e-mails envoyés automatiquement. Les mots entre accolades sont remplacés à l'envoi.">
+    <PageBO titre="Modèles de messages" intro="Messages WhatsApp envoyés automatiquement. Les mots entre accolades sont remplacés à l'envoi.">
       <div className="messages">
         <nav className="messages__liste" aria-label="Modèles">
           {modeles.map((m) => (
@@ -374,7 +373,7 @@ export function Messages() {
               <label htmlFor="msg-texte">Texte</label>
               <textarea id="msg-texte" rows={5} value={texte} onChange={(e) => setTexte(e.target.value)} />
               <span className="aide">
-                {modele.canal === "SMS" ? `${longueur} caractères · ${Math.ceil(longueur / 160)} SMS` : `${longueur} caractères`}
+                {longueur} caractères
                 {variables.length > 0 && ` · variables : ${variables.join(" ")}`}
               </span>
             </div>
@@ -510,8 +509,8 @@ export function Equipe() {
   const [invitation, setInvitation] = useState(false);
   const [lien, setLien] = useState<{ id: string; env: InvitationEnvoyee } | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
-  const envoyer = (id: string, canaux?: CanalInvitation[]) =>
-    renvoyerInvitation(id, canaux)
+  const envoyer = (id: string) =>
+    renvoyerInvitation(id)
       .then((env) => setLien({ id, env }))
       .catch((e) => setErreur(messageErreur(e)));
   const [revocation, setRevocation] = useState<Membre | null>(null);
@@ -523,7 +522,7 @@ export function Equipe() {
   return (
     <PageBO
       titre="Équipe et rôles"
-      intro="Invitez chaque membre avec son rôle : il active son accès avec le lien reçu par SMS ou e-mail et ne voit que les modules de son métier."
+      intro="Invitez chaque membre avec son rôle : il active son accès avec le lien reçu par WhatsApp et ne voit que les modules de son métier."
       actions={
         <button type="button" className="btn btn--principal" onClick={() => setInvitation(true)}>
           <UserPlus size={18} aria-hidden="true" /> Inviter un membre
@@ -670,7 +669,6 @@ function StatutAcces({ membre: m, vous }: { membre: Membre; vous: boolean }) {
   );
 }
 
-const CANAUX: CanalInvitation[] = ["SMS", "E-mail"];
 const emailValide = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
 function InviterMembre({ onFermer, onInvite }: { onFermer: () => void; onInvite: (e: InvitationEnvoyee) => void }) {
@@ -679,21 +677,18 @@ function InviterMembre({ onFermer, onInvite }: { onFermer: () => void; onInvite:
   const [nom, setNom] = useState("");
   const [tel, setTel] = useState("");
   const [email, setEmail] = useState("");
-  const [canaux, setCanaux] = useState<CanalInvitation[]>(CANAUX);
   const [role, setRole] = useState<RoleAgence>("etude");
   const chiffres = tel.replace(/\D/g, "");
   const doublon = equipe.find((m) => m.tel === chiffres && m.statut !== "revoque");
-  const emailRequis = canaux.includes("E-mail");
   const emailKo = email.trim() !== "" && !emailValide(email);
-  const valide = nom.trim().length >= 3 && chiffres.length >= 8 && !doublon && canaux.length > 0 && !emailKo && (!emailRequis || emailValide(email));
-  const basculer = (c: CanalInvitation) => setCanaux((x) => (x.includes(c) ? x.filter((y) => y !== c) : CANAUX.filter((y) => y === c || x.includes(y))));
+  const valide = nom.trim().length >= 3 && chiffres.length >= 8 && !doublon && !emailKo;
   return (
     <Feuille titre="Inviter un membre" onFermer={onFermer}>
       <form
         className="formulaire"
         onSubmit={(e) => {
           e.preventDefault();
-          if (valide) inviterMembre({ nom: nom.trim(), tel: chiffres, email: email.trim() || undefined, role, canaux }).then(onInvite).catch((er) => setErreur(messageErreur(er)));
+          if (valide) inviterMembre({ nom: nom.trim(), tel: chiffres, email: email.trim() || undefined, role }).then(onInvite).catch((er) => setErreur(messageErreur(er)));
         }}
       >
         {erreur && <div className="bandeau bandeau--erreur" role="alert">{erreur}</div>}
@@ -702,28 +697,15 @@ function InviterMembre({ onFermer, onInvite }: { onFermer: () => void; onInvite:
           <input id="mb-nom" value={nom} onChange={(e) => setNom(e.target.value)} />
         </div>
         <div className={`champ${doublon ? " champ--erreur" : ""}`}>
-          <label htmlFor="mb-tel">Numéro professionnel</label>
+          <label htmlFor="mb-tel">Numéro professionnel (WhatsApp)</label>
           <input id="mb-tel" type="tel" inputMode="tel" value={tel} onChange={(e) => setTel(e.target.value)} />
-          {doublon ? <span className="champ__erreur">Ce numéro est déjà utilisé par {doublon.nom}.</span> : <span className="aide">Sert ensuite à la connexion avec code.</span>}
+          {doublon ? <span className="champ__erreur">Ce numéro est déjà utilisé par {doublon.nom}.</span> : <span className="aide">Sert à la connexion avec votre mot de passe et à l'envoi de l'invitation.</span>}
         </div>
         <div className={`champ${emailKo ? " champ--erreur" : ""}`}>
-          <label htmlFor="mb-email">Adresse e-mail{emailRequis ? "" : " (facultatif)"}</label>
+          <label htmlFor="mb-email">Adresse e-mail (facultatif)</label>
           <input id="mb-email" type="email" inputMode="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
           {emailKo && <span className="champ__erreur">Adresse e-mail invalide.</span>}
         </div>
-        <fieldset className="champ champ--groupe">
-          <legend>Envoyer le lien par</legend>
-          <div className="bo-canaux">
-            {CANAUX.map((c) => (
-              <label key={c} className="bo-case">
-                <input type="checkbox" checked={canaux.includes(c)} onChange={() => basculer(c)} />
-                {c === "SMS" ? <MessageSquareText size={18} aria-hidden="true" /> : <Mail size={18} aria-hidden="true" />}
-                {c === "SMS" ? "SMS" : "E-mail"}
-              </label>
-            ))}
-          </div>
-          {canaux.length === 0 && <span className="champ__erreur">Choisissez au moins un canal.</span>}
-        </fieldset>
         <div className="champ">
           <label htmlFor="mb-role">Rôle</label>
           <select id="mb-role" value={role} onChange={(e) => setRole(e.target.value as RoleAgence)}>
@@ -741,6 +723,9 @@ function InviterMembre({ onFermer, onInvite }: { onFermer: () => void; onInvite:
             .
           </span>
         </div>
+        <p className="petit gris" style={{ margin: 0 }}>
+          L'invitation part par WhatsApp au numéro indiqué.
+        </p>
         <button type="submit" className="btn btn--principal btn--bloc" disabled={!valide}>
           Envoyer l'invitation
         </button>
@@ -751,9 +736,7 @@ function InviterMembre({ onFermer, onInvite }: { onFermer: () => void; onInvite:
 
 const roles = () => Object.keys(ROLES_AGENCE) as RoleAgence[];
 
-const destinataire = (m: Membre, c: CanalInvitation) => (c === "SMS" ? `par SMS au ${telLisible(m.tel)}` : `par e-mail à ${m.email}`);
-
-function LienInvitation({ id, env, onEnvoyer, onFermer }: { id: string; env: InvitationEnvoyee; onEnvoyer: (id: string, c?: CanalInvitation[]) => void; onFermer: () => void }) {
+function LienInvitation({ id, env, onEnvoyer, onFermer }: { id: string; env: InvitationEnvoyee; onEnvoyer: (id: string) => void; onFermer: () => void }) {
   const { equipe } = useAgence();
   const [copie, setCopie] = useState(false);
   const m = equipe.find((x) => x.id === id);
@@ -768,7 +751,7 @@ function LienInvitation({ id, env, onEnvoyer, onFermer }: { id: string; env: Inv
             "Ce lien a expiré. Envoyez-en un nouveau."
           ) : (
             <>
-              Invitation envoyée {env.canaux.map((c) => destinataire(m, c)).join(" et ")} pour <strong>{m.nom}</strong> ({ROLES_AGENCE[m.role]}). Le lien ne sert qu'une fois et expire le {dateFr(env.expireLe)}.
+              Invitation envoyée par WhatsApp au {telLisible(m.tel)} pour <strong>{m.nom}</strong> ({ROLES_AGENCE[m.role]}). Le lien ne sert qu'une fois et expire le {dateFr(env.expireLe)}.
             </>
           )}
         </p>
@@ -779,19 +762,16 @@ function LienInvitation({ id, env, onEnvoyer, onFermer }: { id: string; env: Inv
           </button>
         </div>
         <div className="bo-acces">
-          {CANAUX.filter((c) => c === "SMS" || m.email).map((c) => (
-            <button
-              key={c}
-              type="button"
-              className="btn btn--texte btn--petit"
-              onClick={() => {
-                onEnvoyer(m.id, [c]);
-                setCopie(false);
-              }}
-            >
-              <RotateCcw size={16} aria-hidden="true" /> Renvoyer par {c === "SMS" ? "SMS" : "e-mail"}
-            </button>
-          ))}
+          <button
+            type="button"
+            className="btn btn--texte btn--petit"
+            onClick={() => {
+              onEnvoyer(m.id);
+              setCopie(false);
+            }}
+          >
+            <RotateCcw size={16} aria-hidden="true" /> Renvoyer par WhatsApp
+          </button>
         </div>
         <p className="petit gris" style={{ margin: 0 }}>
           Chaque nouvel envoi crée un nouveau lien et rend l'ancien inutilisable. Les textes se modifient dans « Modèles de messages ».

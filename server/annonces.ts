@@ -37,16 +37,16 @@ export async function declencherAlertes(annonceId: string) {
        JOIN quartiers q ON q.id = b.quartier_id WHERE a.id = $1`, [annonceId]);
   if (!a) return;
   const alertes = await db.query<any>(
-    `SELECT al.id, al.canal, COALESCE(al.tel, u.tel) AS tel, u.id AS uid FROM alertes_recherche al JOIN utilisateurs u ON u.id = al.utilisateur_id
+    `SELECT al.id, COALESCE(al.tel, u.tel) AS tel, u.id AS uid FROM alertes_recherche al JOIN utilisateurs u ON u.id = al.utilisateur_id
       WHERE al.actif AND u.statut = 'actif' AND (al.quartier_id IS NULL OR al.quartier_id = $1)
         AND (al.type IS NULL OR al.type = $2) AND (al.budget_max IS NULL OR al.budget_max >= $3)`, [a.quartier_id, a.type, a.loyer]);
   const lien = `${process.env.APP_URL ?? ""}/annonce/${a.slug}`;
   for (const al of alertes.rows)
-    await notifier({ modele: "alerte-annonce", tel: al.tel, utilisateurId: al.uid, canal: al.canal, dedup: `alerte-${al.id}-${annonceId}`,
+    await notifier({ modele: "alerte-annonce", tel: al.tel, utilisateurId: al.uid, dedup: `alerte-${al.id}-${annonceId}`,
       vars: { type: a.type, quartier: a.quartier, loyer: a.loyer, lien } });
   const attente = await db.query<any>(
-    `SELECT w.canal, u.tel, u.id AS uid FROM liste_attente w JOIN utilisateurs u ON u.id = w.utilisateur_id WHERE w.annonce_id = $1`, [annonceId]);
+    `SELECT u.tel, u.id AS uid FROM liste_attente w JOIN utilisateurs u ON u.id = w.utilisateur_id WHERE w.annonce_id = $1`, [annonceId]);
   for (const w of attente.rows)
-    await notifier({ modele: "liberation", tel: w.tel, utilisateurId: w.uid, canal: w.canal, dedup: `attente-${annonceId}-${w.uid}-republie`,
+    await notifier({ modele: "liberation", tel: w.tel, utilisateurId: w.uid, dedup: `attente-${annonceId}-${w.uid}-republie`,
       vars: { ref: a.ref, quartier: a.quartier, date: "maintenant", lien } });
 }

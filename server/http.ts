@@ -129,7 +129,8 @@ export async function repondre(req: Request): Promise<Response> {
     return json(sortie === undefined ? { ok: true } : sortie, { cookies: c.setCookie });
   } catch (e) {
     if (e instanceof HttpError) return json({ erreur: e.message, code: e.code }, { status: e.status });
-    console.error("[api] erreur inattendue", e);
+    const cause = e as { message?: string; error?: { message?: string }; code?: string };
+    console.error("[api] erreur inattendue :", cause?.message || cause?.error?.message || cause?.code || e, `(${methode} ${url.pathname})`);
     return json({ erreur: "Un problème est survenu de notre côté. Réessayez dans un instant." }, { status: 500 });
   }
 }

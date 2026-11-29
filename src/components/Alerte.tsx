@@ -8,9 +8,8 @@ import { useParametres } from "../lib/parametres";
 import { Feuille } from "./Feuille";
 import { Porte } from "./Marque";
 
-type Canal = "sms" | "whatsapp";
-
 // « Être alerté » : alerte sur une recherche (LOC-04) ou liste d'attente d'un bien loué (LOC-12).
+// Toutes les alertes partent par WhatsApp.
 export function Alerte({
   annonce,
   quartier = "",
@@ -30,7 +29,6 @@ export function Alerte({
   const { compte } = useEtat();
   const { quartiers } = useParametres();
   const [tel, setTel] = useState(compte?.tel ?? "");
-  const [canal, setCanal] = useState<Canal>("sms");
   const [envoye, setEnvoye] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const [enCours, setEnCours] = useState(false);
@@ -43,8 +41,8 @@ export function Alerte({
           <Porte taille={40} anime />
           <p className="gris">
             {annonce
-              ? `Vous recevrez un ${canal === "sms" ? "SMS" : "message WhatsApp"} dès que ce logement se libère${annonce.disponibleLe ? `, prévu le ${annonce.disponibleLe}` : ""}.`
-              : `Vous recevrez un ${canal === "sms" ? "SMS" : "message WhatsApp"} dès qu'une annonce vérifiée correspond à votre recherche.`}
+              ? `Vous recevrez un message WhatsApp dès que ce logement se libère${annonce.disponibleLe ? `, prévu le ${annonce.disponibleLe}` : ""}.`
+              : "Vous recevrez un message WhatsApp dès qu'une annonce vérifiée correspond à votre recherche."}
           </p>
           <div className="recap">
             <strong>{annonce ? `${TYPES[annonce.type]} · ${annonce.quartier}` : resume(q, t, b)}</strong>
@@ -81,8 +79,8 @@ export function Alerte({
           setErreur(null);
           try {
             if (!compte) throw new Error("connexion");
-            if (annonce) await api.post(`/annonces/${annonce.ref}/attente`, { canal });
-            else await api.post("/alertes", { quartier: q || undefined, type: t || undefined, budget: b ? Number(b) : undefined, canal, tel });
+            if (annonce) await api.post(`/annonces/${annonce.ref}/attente`, { canal: "whatsapp" });
+            else await api.post("/alertes", { quartier: q || undefined, type: t || undefined, budget: b ? Number(b) : undefined, canal: "whatsapp", tel });
             await rafraichirEtat();
             setEnvoye(true);
           } catch (er) {
@@ -135,14 +133,7 @@ export function Alerte({
         </div>
         <fieldset className="champ champ--groupe">
           <legend>Recevoir l'alerte par</legend>
-          <div className="bascule">
-            <button type="button" aria-pressed={canal === "sms"} onClick={() => setCanal("sms")}>
-              SMS
-            </button>
-            <button type="button" aria-pressed={canal === "whatsapp"} onClick={() => setCanal("whatsapp")}>
-              WhatsApp
-            </button>
-          </div>
+          <p style={{ margin: 0 }}>WhatsApp</p>
         </fieldset>
         {erreur && <div className="bandeau bandeau--erreur" role="alert">{erreur}</div>}
         <button type="submit" className="btn btn--principal btn--bloc" disabled={!telValide || enCours}>

@@ -45,7 +45,6 @@ export function Pied() {
               <ul className="pied__officiel">
                 <li>Site : xwetche.bj <span>[à réserver]</span></li>
                 <li>WhatsApp : +229 [numéro]</li>
-                <li>SMS : expéditeur « XweTche »</li>
               </ul>
               <p className="pied__alerte">Xwé Tché ne vous demandera jamais de payer avant une visite, ni votre code Mobile Money.</p>
             </div>

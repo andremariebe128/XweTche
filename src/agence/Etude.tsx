@@ -398,7 +398,7 @@ function Motiver({ dossier, type, motifs, onFermer }: { dossier: Dossier; type: 
         <div className="champ">
           <label htmlFor="mot-detail">Précision pour le propriétaire</label>
           <textarea id="mot-detail" rows={3} value={detail} onChange={(e) => setDetail(e.target.value)} placeholder="Ex. photos de la cuisine et de la douche" />
-          <span className="aide">{type === "corriger" ? "Le compte à rebours se met en pause jusqu'à son renvoi." : "Le propriétaire est prévenu par SMS avec ce motif."}</span>
+          <span className="aide">{type === "corriger" ? "Le compte à rebours se met en pause jusqu'à son renvoi." : "Le propriétaire est prévenu par WhatsApp avec ce motif."}</span>
         </div>
         {erreur && <span className="champ__erreur">{erreur}</span>}
         <button type="submit" disabled={envoi} className={`btn btn--bloc ${type === "corriger" ? "btn--principal" : "btn--danger"}`}>

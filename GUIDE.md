@@ -120,7 +120,7 @@ node --env-file=.env server/e2e.mjs
 | `SESSION_SECRET` | 32+ caractères aléatoires (différent du local) |
 | `APP_URL` | l'adresse finale du site, ex. `https://xwetche.vercel.app` (ou votre domaine) |
 | `CRON_SECRET` | valeur aléatoire |
-| `SMS_PROVIDER` | `console` puis `http` (notifications et invitations) |
+| `WHATSAPP_PROVIDER` | `console` puis `http` (notifications et invitations) |
 | `PAYMENT_MODE` | `simule` puis `webhook` |
 | `ALLOW_DEMO` | `1` **uniquement** tant que vous testez la mise en ligne avec le paiement simulé |
 
@@ -148,7 +148,7 @@ npm run admin:creer -- "Votre Nom" 01XXXXXXXX "un-mot-de-passe-solide"
 
 Le mot de passe doit contenir au moins 8 caractères. La commande peut aussi réinitialiser le mot de passe d'un membre existant.
 
-Connectez-vous ensuite sur `/agence` avec ce numéro et ce mot de passe. Depuis **Administration → Équipe**, invitez les autres membres (étude, terrain, finance, support) : ils reçoivent un lien d'activation par SMS et choisissent leur propre mot de passe.
+Connectez-vous ensuite sur `/agence` avec ce numéro et ce mot de passe. Depuis **Administration → Équipe**, invitez les autres membres (étude, terrain, finance, support) : ils reçoivent un lien d'activation par WhatsApp et choisissent leur propre mot de passe.
 
 ---
 
@@ -156,7 +156,7 @@ Connectez-vous ensuite sur `/agence` avec ce numéro et ce mot de passe. Depuis 
 
 Ces trois points dépendent de choix qui vous appartiennent. Le code est prêt, il reste à brancher.
 
-1. **SMS réels.** Choisissez un prestataire (ex. un agrégateur SMS couvrant le Bénin). Mettez `SMS_PROVIDER=http`, `SMS_API_URL`, `SMS_API_KEY`, `SMS_SENDER`. L'appel HTTP est dans `server/sms.ts` ; adaptez le corps de la requête au format de votre prestataire. Les SMS servent aux notifications et aux invitations, pas à la connexion.
+1. **WhatsApp réel.** Choisissez un fournisseur WhatsApp Business (API Cloud de Meta ou un BSP). Mettez `WHATSAPP_PROVIDER=http`, `WHATSAPP_API_URL`, `WHATSAPP_API_KEY`, `WHATSAPP_SENDER`. L'appel HTTP est dans `server/whatsapp.ts` ; adaptez le corps de la requête au format de votre fournisseur. Tous les messages (notifications et invitations) partent par WhatsApp, jamais par SMS, et la connexion se fait par mot de passe.
 2. **Paiement Mobile Money.** Le prestataire n'est pas encore choisi dans le cahier des charges (FedaPay, KkiaPay, MTN MoMo, Moov Money…). Une fois choisi :
    - écrivez l'appel d'initiation dans `initierChezPrestataire` (`server/paiement.ts`) ;
    - déclarez dans le tableau de bord du prestataire l'URL de rappel `https://votre-site/api/webhooks/paiement/<nom>` et le même secret que `PAYMENT_WEBHOOK_SECRET` (signature HMAC-SHA256 dans l'en-tête `x-signature`) ;
@@ -175,9 +175,9 @@ Ces trois points dépendent de choix qui vous appartiennent. Le code est prêt, 
 
 ## Partie 8 — Au quotidien
 
-- **Modifier la base** : ajoutez un fichier `db/migrations/005_xxx.sql` (jamais modifier les anciens), puis `npm run db:migrate`.
+- **Modifier la base** : ajoutez un fichier `db/migrations/006_xxx.sql` (jamais modifier les anciens), puis `npm run db:migrate`.
 - **Changer commission, délais, plafonds** : back-office → Administration → Paramètres (aucun code à toucher).
-- **Modifier les modèles de SMS, la FAQ, le bandeau d'accueil** : back-office → Administration.
+- **Modifier les modèles de messages WhatsApp, la FAQ, le bandeau d'accueil** : back-office → Administration.
 - **Tester une nouveauté sans risque** : branche Neon `dev` + déploiement « Preview » de Vercel (une variable `DATABASE_URL` différente pour *Preview*).
 
 ## En cas de problème
@@ -190,11 +190,11 @@ Ces trois points dépendent de choix qui vous appartiennent. Le code est prêt, 
 | 403 « origine » en production | `APP_URL` ne correspond pas à l'adresse réelle du site |
 | Envoi de photo échoue en production | store Blob privé non connecté |
 | Mot de passe oublié (back-office) | `npm run admin:creer -- "Nom" 01XXXXXXXX "nouveau-mot-de-passe"` |
-| SMS jamais reçu | `SMS_PROVIDER=http` sans prestataire configuré : regarder les journaux Vercel |
+| Message WhatsApp jamais reçu | `WHATSAPP_PROVIDER=http` sans fournisseur configuré : regarder les journaux Vercel |
 
 ## Ce qui n'est pas encore fait (à savoir)
 
-- Prestataires réels de SMS et de paiement (partie 7).
+- Fournisseur WhatsApp réel et prestataire de paiement (partie 7).
 - Reçu PDF : la page reçu s'imprime depuis le navigateur.
 - Détection d'image floue : seules la résolution minimale et les doublons sont contrôlés.
 - Statistiques d'usage (cahier 7.6).

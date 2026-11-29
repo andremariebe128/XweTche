@@ -6,11 +6,11 @@ export const config = {
   databaseUrl: env.DATABASE_URL ?? "",
   secret: env.SESSION_SECRET ?? "",
   appUrl: (env.APP_URL ?? "").replace(/\/$/, ""),
-  // Prestataire d'envoi des SMS (notifications, invitations) : « console » ou « http ».
-  smsProvider: (env.SMS_PROVIDER ?? "console") as "console" | "http",
-  smsApiUrl: env.SMS_API_URL ?? "",
-  smsApiKey: env.SMS_API_KEY ?? "",
-  smsSender: env.SMS_SENDER ?? "XweTche",
+  // Prestataire d'envoi des messages WhatsApp (notifications, invitations) : « console » ou « http ».
+  whatsappProvider: (env.WHATSAPP_PROVIDER ?? "console") as "console" | "http",
+  whatsappApiUrl: env.WHATSAPP_API_URL ?? "",
+  whatsappApiKey: env.WHATSAPP_API_KEY ?? "",
+  whatsappSender: env.WHATSAPP_SENDER ?? "XweTche",
   // « simule » : paiement fictif confirmé automatiquement. « webhook » : confirmation par le prestataire.
   paymentMode: (env.PAYMENT_MODE ?? "simule") as "simule" | "webhook",
   paymentWebhookSecret: env.PAYMENT_WEBHOOK_SECRET ?? "",

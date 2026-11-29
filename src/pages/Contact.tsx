@@ -77,14 +77,14 @@ export default function Contact() {
             </span>
           </div>
           <p className="petit gris">
-            Nos SMS viennent uniquement de l'expéditeur « {CONTACT.expediteurSms} ». Nous ne demandons jamais de paiement avant une visite.
+            Nos messages viennent uniquement de notre compte WhatsApp vérifié « {CONTACT.expediteurWhatsapp} ». Nous ne demandons jamais de paiement avant une visite.
           </p>
         </div>
 
         <div className="carte contact__formulaire">
           {envoye ? (
             <div className="bandeau bandeau--succes" role="status">
-              Message envoyé. Nous vous répondons par SMS ou WhatsApp au {tel}, en général dans la journée.
+              Message envoyé. Nous vous répondons par WhatsApp au {tel}, en général dans la journée.
             </div>
           ) : (
             <form

@@ -130,12 +130,12 @@ export async function etatAgence(m: Membre) {
     themes.set(x.theme, t);
   }
   const ban = contenus.rows.find((x) => x.type === "banniere");
-  const canal = (x: string) => (x === "sms" ? "SMS" : x === "whatsapp" ? "WhatsApp" : "E-mail");
+  const canal = (x: string) => (x === "email" ? "E-mail" : "WhatsApp");
   return {
     session: m.id,
     equipe: equipe.rows.map((x) => ({
       id: x.id, nom: x.nom, tel: x.tel, email: x.email ?? undefined, role: x.role, statut: x.statut,
-      invitation: x.expire_le ? { envoyeLe: iso(x.envoye_le), expireLe: iso(x.expire_le), par: x.par ?? "", canaux: (x.canaux ?? []).map((k: string) => (k === "email" ? "E-mail" : "SMS")) } : undefined,
+      invitation: x.expire_le ? { envoyeLe: iso(x.envoye_le), expireLe: iso(x.expire_le), par: x.par ?? "", canaux: (x.canaux ?? []).length ? ["WhatsApp"] : [] } : undefined,
     })),
     dossiers: ds,
     utilisateurs: utilisateurs.rows.map((x) => ({ id: x.id, nom: x.nom, tel: x.tel, role: x.role_actif, inscritLe: iso(x.cree_le), identite: tiret(x.identite), statut: x.statut, motifSuspension: x.motif_suspension ?? undefined })),
@@ -161,22 +161,21 @@ export async function etatAgence(m: Membre) {
 get("/agence/etat", async (c) => etatAgence(await exigerMembre(c, "tableau")));
 
 // ------------------------------------------------------------------ Équipe (admin)
-const canauxSchema = z.array(z.enum(["SMS", "E-mail"])).min(1).default(["SMS"]);
+// Conservé pour accepter les clients déjà déployés : l'invitation part toujours par WhatsApp.
+const canauxSchema = z.array(z.enum(["SMS", "E-mail", "WhatsApp"])).min(1).optional();
 
-async function envoyerInvitation(c: Ctx, m: { id: string; nom: string; tel: string; email: string | null; role: string }, par: Membre, canaux: ("SMS" | "E-mail")[]) {
-  const dispo = canaux.filter((k) => k === "SMS" || m.email);
+async function envoyerInvitation(c: Ctx, m: { id: string; nom: string; tel: string; email: string | null; role: string }, par: Membre) {
   const jeton = jetonAleatoire(24);
   await db.query("UPDATE invitations_membre SET annule_le = now() WHERE membre_id = $1 AND utilise_le IS NULL AND annule_le IS NULL", [m.id]);
   const i = await un<{ expire_le: Date }>(db,
     `INSERT INTO invitations_membre (membre_id, jeton_hash, canaux, invite_par, expire_le)
-     VALUES ($1,$2,$3::canal_message[],$4, now() + interval '72 hours') RETURNING expire_le`,
-    [m.id, sha256(jeton), dispo.map((k) => (k === "SMS" ? "sms" : "email")), par.id]);
+     VALUES ($1,$2,ARRAY['whatsapp']::canal_message[],$3, now() + interval '72 hours') RETURNING expire_le`,
+    [m.id, sha256(jeton), par.id]);
   const lien = `${origine(c)}/agence/invitation/${jeton}`;
   const dateExp = new Date(i!.expire_le).toLocaleString("fr-FR", { timeZone: "Africa/Porto-Novo", dateStyle: "short", timeStyle: "short" });
   const vars = { prenom: m.nom.split(" ")[0], par: par.nom, role: ({ etude: "Agent d'étude", terrain: "Agent terrain", finance: "Finance", support: "Support client", admin: "Responsable agence" } as any)[m.role], lien, expire: dateExp, tel: m.tel };
-  if (dispo.includes("SMS")) await notifier({ modele: "invitation-sms", tel: m.tel, membreId: m.id, vars });
-  if (dispo.includes("E-mail")) await notifier({ modele: "invitation-email", tel: m.tel, membreId: m.id, vars });
-  return { lien, expireLe: iso(i!.expire_le), canaux: dispo };
+  await notifier({ modele: "invitation-sms", tel: m.tel, membreId: m.id, vars });
+  return { lien, expireLe: iso(i!.expire_le), canaux: ["WhatsApp"] as const };
 }
 
 post("/agence/equipe/inviter", async (c) => {
@@ -189,19 +188,19 @@ post("/agence/equipe/inviter", async (c) => {
   if (await un(db, "SELECT 1 FROM membres_agence WHERE tel = $1 OR (email IS NOT NULL AND email = $2)", [tel, b.email ?? null]))
     throw erreur(409, "Un membre existe déjà avec ce numéro ou cet e-mail.");
   const m = await un<any>(db, "INSERT INTO membres_agence (nom, tel, email, role) VALUES ($1,$2,$3,$4) RETURNING id, nom, tel, email::text, role", [b.nom, tel, b.email ?? null, b.role]);
-  const inv = await envoyerInvitation(c, m, me, b.canaux);
+  const inv = await envoyerInvitation(c, m, me);
   await journaliser(me as any, "Invitation envoyée", `${m.nom} · ${b.role} · ${inv.canaux.join(" et ")}`);
   return { id: m.id, ...inv };
 });
 
 post("/agence/equipe/:id/renvoyer", async (c) => {
   const me = await exigerMembre(c, "equipe");
-  const b = await c.body(z.object({ canaux: canauxSchema }));
+  await c.body(z.object({ canaux: canauxSchema }));
   const m = await un<any>(db, "SELECT id, nom, tel, email::text, role, statut FROM membres_agence WHERE id = $1", [c.params.id]);
   if (!m) throw erreur(404, "Membre introuvable.");
   if (m.statut === "actif") throw erreur(409, "Ce membre a déjà activé son accès.");
   await db.query("UPDATE membres_agence SET statut = 'invite' WHERE id = $1", [m.id]);
-  const inv = await envoyerInvitation(c, m, me, b.canaux);
+  const inv = await envoyerInvitation(c, m, me);
   await journaliser(me as any, "Nouveau lien d'invitation envoyé", `${m.nom} · ${inv.canaux.join(" et ")}`);
   return inv;
 });

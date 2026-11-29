@@ -1,4 +1,5 @@
-import { Pool as NeonPool } from "@neondatabase/serverless";
+import { neonConfig, Pool as NeonPool } from "@neondatabase/serverless";
+import ws from "ws";
 import pg from "pg";
 import { config } from "./config.js";
 
@@ -22,9 +23,13 @@ let piscine: Piscine | null = null;
 function pool(): Piscine {
   if (piscine) return piscine;
   const url = config.databaseUrl;
-  piscine = /neon\.(tech|build)/.test(url)
-    ? (new NeonPool({ connectionString: url, max: 5 }) as unknown as Piscine)
-    : (new pg.Pool({ connectionString: url, max: 5 }) as unknown as Piscine);
+  if (/neon\.(tech|build)/.test(url)) {
+    // Node < 22 n'a pas de WebSocket natif : sans lui, toute requête vers Neon échoue.
+    if (typeof globalThis.WebSocket === "undefined") neonConfig.webSocketConstructor = ws;
+    piscine = new NeonPool({ connectionString: url, max: 5 }) as unknown as Piscine;
+  } else {
+    piscine = new pg.Pool({ connectionString: url, max: 5 }) as unknown as Piscine;
+  }
   return piscine;
 }
 

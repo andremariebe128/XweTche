@@ -2,11 +2,13 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
+import { Intro } from "./components/Intro";
 import "./index.css";
 import "./styles/composants.css";
 import "./styles/pages.css";
 import "./styles/pages-info.css";
 import "./styles/espaces.css";
+import "./styles/intro.css";
 import { amorcerSession } from "./lib/compte";
 import { chargerContenus } from "./lib/contenus";
 import { chargerParametres } from "./lib/parametres";
@@ -20,6 +22,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <App />
+      <Intro />
     </BrowserRouter>
   </StrictMode>,
 );

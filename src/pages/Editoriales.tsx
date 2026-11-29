@@ -10,11 +10,11 @@ export function CommentCaMarche() {
   useTitre("Comment ça marche");
   const etapes = [
     ["Cherchez", "Par quartier, budget ou repère. Chaque annonce affiche le loyer, l'avance, la caution, les charges et la commission. Aucun compte n'est nécessaire pour chercher."],
-    ["Réservez une visite", "Choisissez un créneau. Vous recevez la confirmation par SMS ou WhatsApp, avec un code de visite et l'adresse exacte."],
+    ["Réservez une visite", "Choisissez un créneau. Vous recevez la confirmation par WhatsApp, avec un code de visite et l'adresse exacte."],
     ["Visitez avec un agent", "Un agent Xwé Tché vous attend sur place. Votre présence est validée par QR code."],
     ["Donnez votre avis", "« Satisfait » : vous pouvez candidater. « Pas satisfait » : dites pourquoi, et votre prochaine visite est gratuite."],
     ["Signez le bail", "Le propriétaire choisit son locataire. Vous signez le bail en ligne."],
-    ["Payez la commission", "Un demi-mois de loyer, par MTN MoMo, Moov Money ou Celtiis Cash. Reçu immédiat par SMS et en PDF. Bienvenue chez vous."],
+    ["Payez la commission", "Un demi-mois de loyer, par MTN MoMo, Moov Money ou Celtiis Cash. Reçu immédiat par WhatsApp et en PDF. Bienvenue chez vous."],
   ];
   return (
     <div className="wrap edito">
@@ -133,7 +133,7 @@ export function Confiance() {
           <h2 className="h3">Repérer une fausse annonce</h2>
           <ul className="liste-check">
             <li><Check aria-hidden="true" /> Sur Xwé Tché, chaque annonce porte une référence (ex. <span className="mono">XT-0412</span>) et une date de contrôle.</li>
-            <li><Check aria-hidden="true" /> Nos messages viennent uniquement de l'expéditeur SMS « XweTche » et de notre WhatsApp vérifié.</li>
+            <li><Check aria-hidden="true" /> Nos messages viennent uniquement de notre compte WhatsApp vérifié « XweTche ».</li>
             <li><Timer aria-hidden="true" /> On vous presse de payer « avant les autres » ? C'est un signal d'arnaque.</li>
           </ul>
         </div>

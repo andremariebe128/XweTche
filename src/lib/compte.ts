@@ -50,7 +50,7 @@ export interface Recu {
 export interface AlerteRecherche {
   id: string;
   resume: string;
-  canal: "SMS" | "WhatsApp";
+  canal: "WhatsApp";
 }
 
 export type StatutBien = "en-etude" | "a-corriger" | "controle" | "refusee" | "en-ligne" | "reservee" | "louee";

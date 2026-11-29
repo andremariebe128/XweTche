@@ -750,7 +750,7 @@ export function Baux() {
               <strong className="mono">{fcfa(especes.commission)}</strong>
             </div>
             <p className="petit gris" style={{ margin: 0 }}>
-              Un reçu numérique est envoyé au locataire par SMS. Cette saisie est enregistrée à votre nom dans le journal d'audit.
+              Un reçu numérique est envoyé au locataire par WhatsApp. Cette saisie est enregistrée à votre nom dans le journal d'audit.
             </p>
             <button
               type="button"

@@ -181,12 +181,12 @@ verif("bandeau publié", (await admin.put("/agence/contenus", { ...cont, bannier
 await admin.put("/agence/contenus", cont);
 
 console.log("8. Équipe et journal");
-const inv = await admin.post("/agence/equipe/inviter", { nom: "Nouveau Membre", tel: "0161999" + suffixe.slice(0, 3).replace(/\D/g, "1"), role: "support", canaux: ["SMS"] });
+const inv = await admin.post("/agence/equipe/inviter", { nom: "Nouveau Membre", tel: "0161999" + suffixe.slice(0, 3).replace(/\D/g, "1"), role: "support", canaux: ["WhatsApp"] });
 verif("invitation créée avec lien", inv.s === 200 && inv.j.lien?.includes("/agence/invitation/"), JSON.stringify(inv.j));
 const jeton = inv.j.lien.split("/").pop();
 const info = await pub.get(`/agence/invitation/${jeton}`);
 verif("lien d'invitation valide", info.j.role === "support");
-const nvl = await admin.post(`/agence/equipe/${inv.j.id}/renvoyer`, { canaux: ["SMS"] });
+const nvl = await admin.post(`/agence/equipe/${inv.j.id}/renvoyer`, { canaux: ["WhatsApp"] });
 verif("nouveau lien invalide l'ancien", (await pub.get(`/agence/invitation/${jeton}`)).s === 404 && nvl.j.lien !== inv.j.lien);
 const j2 = nvl.j.lien.split("/").pop();
 const act = await new Client("n2").post(`/agence/invitation/${j2}/activer`, { motDePasse: "court" });
@@ -200,7 +200,7 @@ verif("journal en ajout seul", await db.query("DELETE FROM journal_audit").then(
 
 console.log("9. Favoris, alertes, cron, webhook");
 verif("favori", (await pro.put("/favoris/XT-0409")).s === 200 && (await pro.get("/favoris")).j.includes("XT-0409"));
-verif("alerte de recherche", (await pro.post("/alertes", { quartier: "Agla", type: "chambre-salon", budget: 60000, canal: "sms" })).s === 200);
+verif("alerte de recherche", (await pro.post("/alertes", { quartier: "Agla", type: "chambre-salon", budget: 60000, canal: "whatsapp" })).s === 200);
 verif("cron sans secret refusé", (await pub.get("/cron/rappels")).s === 401);
 const cron = await new Client("c").appel("GET", "/cron/rappels"); void cron;
 const rc = await fetch(BASE + "/cron/rappels", { headers: { authorization: `Bearer ${process.env.CRON_SECRET ?? "cron-secret"}` } });

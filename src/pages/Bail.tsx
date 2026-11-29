@@ -334,7 +334,7 @@ function Paiement({ refAnnonce, montant, onPaye }: { refAnnonce: string; montant
         Payer {fcfa(montant)}
       </button>
       <p className="petit gris" style={{ margin: 0, textAlign: "center" }}>
-        Reçu immédiat par SMS et dans votre espace.
+        Reçu immédiat par WhatsApp et dans votre espace.
       </p>
     </form>
   );

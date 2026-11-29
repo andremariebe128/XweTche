@@ -251,7 +251,7 @@ function DeclarerDepart({ bien, onFermer }: { bien: Bien; onFermer: () => void }
         <div className="champ">
           <label htmlFor="depart-date">Date de libération du logement</label>
           <input id="depart-date" type="date" min={demain} value={date} onChange={(e) => setDate(e.target.value)} />
-          <span className="aide">L'annonce passe en « Bientôt disponible » et les personnes en liste d'attente sont prévenues par SMS.</span>
+          <span className="aide">L'annonce passe en « Bientôt disponible » et les personnes en liste d'attente sont prévenues par WhatsApp.</span>
         </div>
         {erreur && (
           <div className="bandeau bandeau--erreur" role="alert">

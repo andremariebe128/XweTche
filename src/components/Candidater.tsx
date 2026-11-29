@@ -22,7 +22,7 @@ export function Candidater({ refAnnonce, onFermer }: { refAnnonce: string; onFer
       <Feuille titre="Candidature envoyée" soustitre={soustitre} onFermer={onFermer}>
         <div className="confirmation">
           <Porte taille={40} anime />
-          <p className="gris">Le propriétaire vous répond en général sous 48 h. Vous recevrez un SMS dès qu'il a choisi.</p>
+          <p className="gris">Le propriétaire vous répond en général sous 48 h. Vous recevrez un message WhatsApp dès qu'il a choisi.</p>
           <button type="button" className="btn btn--secondaire btn--bloc" onClick={onFermer}>
             Fermer
           </button>

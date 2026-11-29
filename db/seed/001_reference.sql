@@ -81,46 +81,35 @@ INSERT INTO motifs (categorie, libelle, ordre) VALUES
 ON CONFLICT (categorie, libelle) DO NOTHING;
 
 INSERT INTO modeles_message (id, nom, canal, texte) VALUES
-  ('invitation-sms', 'Invitation membre', 'sms', 'XweTche : {par} vous invite au back-office avec le rôle « {role} ». Activez votre accès avant le {expire} : {lien}'),
-  ('invitation-email', 'Invitation membre', 'email', 'Objet : Votre accès au back-office Xwé Tché
-
-Bonjour {prenom},
-
-{par} vous invite à rejoindre le back-office Xwé Tché avec le rôle « {role} ».
-
-Ouvrez ce lien pour choisir votre mot de passe, avant le {expire} : {lien}
-
-Si vous n''attendiez pas cette invitation, ignorez ce message.
-
-L''équipe Xwé Tché'),
-  ('visite-confirmee', 'Visite confirmée', 'sms', 'XweTche : visite confirmée le {date} à {heure}. Code {code}. Adresse : {adresse}. Ne payez rien avant la visite.'),
+  ('invitation-sms', 'Invitation membre', 'whatsapp', 'XweTche : {par} vous invite au back-office avec le rôle « {role} ». Activez votre accès avant le {expire} : {lien}'),
+  ('visite-confirmee', 'Visite confirmée', 'whatsapp', 'XweTche : visite confirmée le {date} à {heure}. Code {code}. Adresse : {adresse}. Ne payez rien avant la visite.'),
   ('visite-rappel', 'Rappel la veille', 'whatsapp', 'Bonjour {prenom}, rappel de votre visite demain à {heure} ({quartier}). Votre agent : {agent}. Empêché ? Annulez avant {limite}.'),
-  ('avis', 'Avis après visite', 'sms', 'XweTche : comment s''est passée la visite de {ref} ? Répondez sur {lien}. « Pas satisfait » = prochaine visite gratuite.'),
-  ('annonce-validee', 'Annonce validée', 'sms', 'XweTche : votre annonce {ref} est validée. Un agent passera pour le contrôle sur place le {date}.'),
+  ('avis', 'Avis après visite', 'whatsapp', 'XweTche : comment s''est passée la visite de {ref} ? Répondez sur {lien}. « Pas satisfait » = prochaine visite gratuite.'),
+  ('annonce-validee', 'Annonce validée', 'whatsapp', 'XweTche : votre annonce {ref} est validée. Un agent passera pour le contrôle sur place le {date}.'),
   ('correction', 'Correction demandée', 'whatsapp', 'Bonjour {prenom}, votre annonce {ref} demande une correction : {motif}. Le compte à rebours reprend dès votre envoi.'),
-  ('paiement', 'Paiement reçu', 'sms', 'XweTche : paiement de {montant} reçu ({moyen}). Reçu n° {recu}. Bienvenue chez vous !'),
-  ('visite-proprietaire', 'Visite chez le propriétaire', 'sms', 'XweTche : une visite de votre bien {ref} est prévue le {date} à {heure}. Un agent Xwé Tché accompagnera le visiteur.'),
-  ('visite-agent', 'Mission de visite', 'sms', 'XweTche : visite {ref} ({quartier}) le {date} à {heure}. Code de visite {code}. Adresse : {adresse}.'),
-  ('visite-rappel-2h', 'Rappel 2 h avant', 'sms', 'Xwé Tché : votre visite est à {heure}. Repère : {repere}. Empêché ? Annulez dans l''appli pour garder vos visites gratuites.'),
-  ('alerte-annonce', 'Nouvelle annonce pour votre alerte', 'sms', 'XweTche : nouveau logement pour votre alerte : {type} à {quartier}, {loyer} FCFA. Voir : {lien}'),
-  ('annonce-refusee', 'Annonce refusée', 'sms', 'XweTche : votre annonce {ref} n''a pas été validée : {motif}. Vous pouvez la renvoyer après correction.'),
-  ('candidature-retenue', 'Candidature retenue', 'sms', 'XweTche : votre candidature pour {ref} est retenue ! Signez le bail et réglez la commission dans l''appli.'),
-  ('alerte-etude', 'Alerte délai d''étude', 'sms', 'XweTche : l''annonce {ref} doit être étudiée dans les {heures} h. Ouvrez le back-office.'),
-  ('liberation', 'Logement bientôt libre', 'sms', 'XweTche : le logement {ref} à {quartier} se libère le {date}. Réservez une visite : {lien}. STOP pour arrêter.')
+  ('paiement', 'Paiement reçu', 'whatsapp', 'XweTche : paiement de {montant} reçu ({moyen}). Reçu n° {recu}. Bienvenue chez vous !'),
+  ('visite-proprietaire', 'Visite chez le propriétaire', 'whatsapp', 'XweTche : une visite de votre bien {ref} est prévue le {date} à {heure}. Un agent Xwé Tché accompagnera le visiteur.'),
+  ('visite-agent', 'Mission de visite', 'whatsapp', 'XweTche : visite {ref} ({quartier}) le {date} à {heure}. Code de visite {code}. Adresse : {adresse}.'),
+  ('visite-rappel-2h', 'Rappel 2 h avant', 'whatsapp', 'Xwé Tché : votre visite est à {heure}. Repère : {repere}. Empêché ? Annulez dans l''appli pour garder vos visites gratuites.'),
+  ('alerte-annonce', 'Nouvelle annonce pour votre alerte', 'whatsapp', 'XweTche : nouveau logement pour votre alerte : {type} à {quartier}, {loyer} FCFA. Voir : {lien}'),
+  ('annonce-refusee', 'Annonce refusée', 'whatsapp', 'XweTche : votre annonce {ref} n''a pas été validée : {motif}. Vous pouvez la renvoyer après correction.'),
+  ('candidature-retenue', 'Candidature retenue', 'whatsapp', 'XweTche : votre candidature pour {ref} est retenue ! Signez le bail et réglez la commission dans l''appli.'),
+  ('alerte-etude', 'Alerte délai d''étude', 'whatsapp', 'XweTche : l''annonce {ref} doit être étudiée dans les {heures} h. Ouvrez le back-office.'),
+  ('liberation', 'Logement bientôt libre', 'whatsapp', 'XweTche : le logement {ref} à {quartier} se libère le {date}. Réservez une visite : {lien}. STOP pour arrêter.')
 ON CONFLICT (id) DO NOTHING;
 
 -- FAQ : thèmes de src/data/aide.ts (« theme » = id du thème : chercher = Chercher un logement ; visites = Visites ; paiements = Bail et paiements ; proprietaires = Propriétaires ; securite = Sécurité ; compte = Mon compte)
 INSERT INTO contenus_editoriaux (type, slug, theme, theme_titre, titre, texte, ordre, statut) VALUES
   ('faq', 'chercher-1', 'chercher', 'Chercher un logement', 'Faut-il un compte pour chercher ?', 'Non. La recherche et les annonces sont accessibles à tous. Un compte vous est demandé seulement pour réserver une visite, enregistrer un favori sur plusieurs appareils ou candidater.', 0, 'publie'),
   ('faq', 'chercher-2', 'chercher', 'Chercher un logement', 'Que veut dire « Vérifié sur place » ?', 'Un agent Xwé Tché s''est rendu dans le logement à la date indiquée sur le badge. Il a contrôlé les photos, les compteurs d''eau et d''électricité, l''état général et les repères.', 1, 'publie'),
-  ('faq', 'chercher-3', 'chercher', 'Chercher un logement', 'Pourquoi l''adresse exacte n''est-elle pas affichée ?', 'Pour protéger le propriétaire et éviter les visites sans rendez-vous. L''annonce montre la zone et les repères. L''adresse exacte vous est envoyée par SMS après la réservation de la visite.', 2, 'publie'),
+  ('faq', 'chercher-3', 'chercher', 'Chercher un logement', 'Pourquoi l''adresse exacte n''est-elle pas affichée ?', 'Pour protéger le propriétaire et éviter les visites sans rendez-vous. L''annonce montre la zone et les repères. L''adresse exacte vous est envoyée par WhatsApp après la réservation de la visite.', 2, 'publie'),
   ('faq', 'chercher-4', 'chercher', 'Chercher un logement', 'Une annonce est marquée « Bientôt disponible ». Que faire ?', 'Le logement est loué mais le locataire part à la date indiquée. Touchez « Être alerté » pour vous inscrire sur la liste d''attente : vous serez prévenu dès qu''il se libère.', 3, 'publie'),
   ('faq', 'visites-1', 'visites', 'Visites', 'Combien coûte une visite ?', '[Première visite gratuite ou payante : à confirmer.] Si une visite ne correspond pas à l''annonce et que vous répondez « Pas satisfait », la visite suivante vous est offerte.', 0, 'publie'),
-  ('faq', 'visites-2', 'visites', 'Visites', 'Comment se passe la visite ?', 'Vous recevez un code de visite par SMS. Sur place, un agent Xwé Tché vous accueille et valide votre présence par QR code. Après la visite, vous dites si vous êtes satisfait ou non.', 1, 'publie'),
+  ('faq', 'visites-2', 'visites', 'Visites', 'Comment se passe la visite ?', 'Vous recevez un code de visite par WhatsApp. Sur place, un agent Xwé Tché vous accueille et valide votre présence par QR code. Après la visite, vous dites si vous êtes satisfait ou non.', 1, 'publie'),
   ('faq', 'visites-3', 'visites', 'Visites', 'Je ne peux plus venir, comment annuler ?', 'Annulez depuis votre espace au moins 12 h avant le rendez-vous. Après 3 absences sans annulation, la réservation de visites est temporairement bloquée.', 2, 'publie'),
   ('faq', 'visites-4', 'visites', 'Visites', 'Combien de visites gratuites puis-je avoir ?', 'Jusqu''à [5] visites gratuites en cours. Votre compteur est toujours visible dans votre espace locataire.', 3, 'publie'),
   ('faq', 'paiements-1', 'paiements', 'Bail et paiements', 'Quand dois-je payer Xwé Tché ?', 'Uniquement après la signature du bail. La commission est d''un demi-mois de loyer [montant à valider]. Rien n''est demandé avant.', 0, 'publie'),
-  ('faq', 'paiements-2', 'paiements', 'Bail et paiements', 'Comment payer ?', 'Par Mobile Money : MTN MoMo, Moov Money ou Celtiis Cash. Vous validez le paiement sur votre téléphone. Vous recevez aussitôt un reçu par SMS et en PDF.', 1, 'publie'),
+  ('faq', 'paiements-2', 'paiements', 'Bail et paiements', 'Comment payer ?', 'Par Mobile Money : MTN MoMo, Moov Money ou Celtiis Cash. Vous validez le paiement sur votre téléphone. Vous recevez aussitôt un reçu par WhatsApp et en PDF.', 1, 'publie'),
   ('faq', 'paiements-3', 'paiements', 'Bail et paiements', 'À qui vont l''avance et la caution ?', 'Au propriétaire, aux montants affichés dans le bloc « Coût total » de l''annonce. La caution vous est restituée en fin de bail selon l''état des lieux.', 2, 'publie'),
   ('faq', 'paiements-4', 'paiements', 'Bail et paiements', 'Puis-je être remboursé ?', 'Oui, si le bail est annulé avant votre entrée dans les lieux ou en cas d''erreur de montant. Consultez nos règles de remboursement.', 3, 'publie'),
   ('faq', 'proprietaires-1', 'proprietaires', 'Propriétaires', 'Combien coûte la mise en ligne d''un bien ?', 'Le dépôt et l''étude de votre annonce sont gratuits. [Conditions pour les propriétaires à préciser.]', 0, 'publie'),
@@ -128,7 +117,7 @@ INSERT INTO contenus_editoriaux (type, slug, theme, theme_titre, titre, texte, o
   ('faq', 'proprietaires-3', 'proprietaires', 'Propriétaires', 'En combien de temps mon annonce est-elle étudiée ?', 'Sous 48 h. Un compte à rebours vous montre où en est votre dossier. Il se met en pause si nous vous demandons une correction et reprend dès votre nouvel envoi.', 2, 'publie'),
   ('faq', 'proprietaires-4', 'proprietaires', 'Propriétaires', 'Mon annonce a été refusée. Pourquoi ?', 'Le motif vous est toujours indiqué : photos floues, document manquant, montants incomplets… Corrigez le point demandé et renvoyez votre annonce en étude.', 3, 'publie'),
   ('faq', 'securite-1', 'securite', 'Sécurité', 'Quelqu''un me demande de payer avant la visite. Est-ce normal ?', 'Non, c''est une arnaque. Xwé Tché ne demande jamais de paiement avant la visite, ni votre code Mobile Money. Ne versez rien et signalez-le.', 0, 'publie'),
-  ('faq', 'securite-2', 'securite', 'Sécurité', 'Comment reconnaître un message officiel de Xwé Tché ?', 'Nos SMS viennent uniquement de l''expéditeur « XweTche ». Notre compte WhatsApp est vérifié. Chaque annonce porte une référence du type XT-0412.', 1, 'publie'),
+  ('faq', 'securite-2', 'securite', 'Sécurité', 'Comment reconnaître un message officiel de Xwé Tché ?', 'Nos messages viennent uniquement de notre compte WhatsApp vérifié « XweTche ». Chaque annonce porte une référence du type XT-0412.', 1, 'publie'),
   ('faq', 'compte-1', 'compte', 'Mon compte', 'Comment me connecter ?', 'Avec votre numéro de téléphone et le mot de passe choisi à l''inscription. En cas d''oubli, contactez le support Xwé Tché.', 0, 'publie'),
   ('faq', 'compte-2', 'compte', 'Mon compte', 'J''ai changé de numéro. Que faire ?', 'Contactez le support : nous vérifions votre identité avant de transférer votre compte vers le nouveau numéro.', 1, 'publie')
 ON CONFLICT (type, slug, langue) DO NOTHING;

@@ -33,7 +33,7 @@ export const DOCS_LEGAUX: DocLegal[] = [
       { titre: "Données collectées", points: ["Téléphone, nom, profession", "Pièce d'identité et selfie", "Documents de propriété", "Données de visite et de paiement"] },
       { titre: "Finalités", points: ["Vérification des annonces et des utilisateurs", "Organisation des visites", "Paiements et reçus", "Lutte contre la fraude"] },
       { titre: "Durées de conservation", points: ["Par type de donnée [à définir]"] },
-      { titre: "Partage", points: ["Propriétaire et locataire, au moment de la visite", "Prestataires : paiement, SMS, hébergement"] },
+      { titre: "Partage", points: ["Propriétaire et locataire, au moment de la visite", "Prestataires : paiement, WhatsApp, hébergement"] },
       { titre: "Sécurité", points: ["Chiffrement des documents sensibles", "Accès limité selon les rôles"] },
       { titre: "Vos droits", points: ["Accès, rectification, suppression", "Retrait du consentement", "Comment exercer vos droits"] },
       { titre: "Traceurs et mesure d'audience", points: ["Consentement pour les traceurs non essentiels"] },

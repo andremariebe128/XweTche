@@ -181,7 +181,7 @@ export default function Louer() {
         ) : resultats.length === 0 ? (
           <Vide
             titre={`Aucune annonce pour le moment${quartierPage || q ? ` à ${lieu}` : ""}`}
-            texte="Nos agents vérifient de nouveaux logements chaque semaine. Soyez prévenu par SMS dès qu'il y en a un."
+            texte="Nos agents vérifient de nouveaux logements chaque semaine. Soyez prévenu par WhatsApp dès qu'il y en a un."
             action={
               <button type="button" className="btn btn--principal" onClick={() => setAlerte(true)}>
                 <Bell size={18} aria-hidden="true" /> Être alerté

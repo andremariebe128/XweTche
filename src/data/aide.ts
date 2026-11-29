@@ -27,7 +27,7 @@ export const THEMES: Theme[] = [
       },
       {
         q: "Pourquoi l'adresse exacte n'est-elle pas affichée ?",
-        r: "Pour protéger le propriétaire et éviter les visites sans rendez-vous. L'annonce montre la zone et les repères. L'adresse exacte vous est envoyée par SMS après la réservation de la visite.",
+        r: "Pour protéger le propriétaire et éviter les visites sans rendez-vous. L'annonce montre la zone et les repères. L'adresse exacte vous est envoyée par WhatsApp après la réservation de la visite.",
       },
       {
         q: "Une annonce est marquée « Bientôt disponible ». Que faire ?",
@@ -45,7 +45,7 @@ export const THEMES: Theme[] = [
       },
       {
         q: "Comment se passe la visite ?",
-        r: "Vous recevez un code de visite par SMS. Sur place, un agent Xwé Tché vous accueille et valide votre présence par QR code. Après la visite, vous dites si vous êtes satisfait ou non.",
+        r: "Vous recevez un code de visite par WhatsApp. Sur place, un agent Xwé Tché vous accueille et valide votre présence par QR code. Après la visite, vous dites si vous êtes satisfait ou non.",
       },
       {
         q: "Je ne peux plus venir, comment annuler ?",
@@ -67,7 +67,7 @@ export const THEMES: Theme[] = [
       },
       {
         q: "Comment payer ?",
-        r: "Par Mobile Money : MTN MoMo, Moov Money ou Celtiis Cash. Vous validez le paiement sur votre téléphone. Vous recevez aussitôt un reçu par SMS et en PDF.",
+        r: "Par Mobile Money : MTN MoMo, Moov Money ou Celtiis Cash. Vous validez le paiement sur votre téléphone. Vous recevez aussitôt un reçu par WhatsApp et en PDF.",
       },
       {
         q: "À qui vont l'avance et la caution ?",
@@ -111,7 +111,7 @@ export const THEMES: Theme[] = [
       },
       {
         q: "Comment reconnaître un message officiel de Xwé Tché ?",
-        r: "Nos SMS viennent uniquement de l'expéditeur « XweTche ». Notre compte WhatsApp est vérifié. Chaque annonce porte une référence du type XT-0412.",
+        r: "Nos messages viennent uniquement de notre compte WhatsApp vérifié « XweTche ». Chaque annonce porte une référence du type XT-0412.",
       },
     ],
   },

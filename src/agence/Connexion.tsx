@@ -163,7 +163,7 @@ export default function ConnexionAgence() {
   );
 }
 
-// Lien reçu par SMS ou e-mail : la personne choisit son mot de passe, puis entre directement.
+// Lien reçu par WhatsApp : la personne choisit son mot de passe, puis entre directement.
 export function Invitation() {
   useTitre("Invitation · Back-office");
   const { jeton = "" } = useParams();

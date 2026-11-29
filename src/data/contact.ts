@@ -6,5 +6,5 @@ export const CONTACT = {
   email: "",
   adresse: "[Adresse de l'agence], Cotonou",
   horaires: "Lundi au samedi, 8 h à 19 h [à confirmer]",
-  expediteurSms: "XweTche",
+  expediteurWhatsapp: "XweTche",
 };

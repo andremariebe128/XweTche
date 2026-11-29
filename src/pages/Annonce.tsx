@@ -200,7 +200,7 @@ export default function Annonce() {
             <div className="carte fiche__cote-carte">
               <CoutTotal annonce={annonce} />
               {action}
-              <p className="petit gris">{loue ? "Vous serez prévenu par SMS dès qu'il se libère." : "Rien à payer maintenant. Confirmation par SMS."}</p>
+              <p className="petit gris">{loue ? "Vous serez prévenu par WhatsApp dès qu'il se libère." : "Rien à payer maintenant. Confirmation par WhatsApp."}</p>
             </div>
           </aside>
         </div>

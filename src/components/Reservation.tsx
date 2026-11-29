@@ -46,7 +46,7 @@ export function Reservation({ annonce, onFermer }: { annonce: Annonce; onFermer:
     return (
       <Feuille titre="Connectez-vous pour réserver" onFermer={onFermer}>
         <div className="confirmation">
-          <p className="gris">Un numéro de téléphone vérifié par SMS est nécessaire pour réserver une visite. C'est rapide et gratuit.</p>
+          <p className="gris">Un numéro de téléphone est nécessaire pour réserver une visite. C'est rapide et gratuit.</p>
           <Link to="/connexion" className="btn btn--principal btn--bloc">
             Me connecter
           </Link>
@@ -121,7 +121,7 @@ export function Reservation({ annonce, onFermer }: { annonce: Annonce; onFermer:
             <div className="champ">
               <label htmlFor="resa-tel">Numéro de téléphone</label>
               <input id="resa-tel" type="tel" inputMode="tel" autoComplete="tel" placeholder="01 97 00 00 00" value={tel} onChange={(e) => setTel(e.target.value)} />
-              <span className="aide">Vous recevrez un code par SMS pour confirmer, puis le rendez-vous par SMS ou WhatsApp.</span>
+              <span className="aide">Vous recevrez la confirmation par WhatsApp, avec le code de visite et l'adresse exacte.</span>
             </div>
             <div className="recap" style={{ marginTop: "var(--s4)" }}>
               <strong>
@@ -149,7 +149,7 @@ export function Reservation({ annonce, onFermer }: { annonce: Annonce; onFermer:
             </p>
             {gratuite && <p className="petit">Cette visite utilise l'une de vos visites gratuites.</p>}
             <p className="gris">
-              Vous allez recevoir un SMS avec votre code de visite et l'adresse exacte. Empêché ? Annulez au moins 12 h avant pour garder vos
+              Vous allez recevoir par WhatsApp votre code de visite et l'adresse exacte. Empêché ? Annulez au moins 12 h avant pour garder vos
               visites gratuites.
             </p>
             <div className="recap">
