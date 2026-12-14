@@ -38,7 +38,7 @@ export function Porte({
   const depart = joue ? ferme : ouvert;
   const cadre = couleurCadre ?? `url(#cd${id})`;
   const cuir = clair ? "#fff" : `url(#ba${id})`;
-  const panneau = clair ? "#F97316" : "#fff";
+  const panneau = clair ? "#0B6B73" : "#fff";
   const op = clair ? 0.2 : 0.22;
   const anim = (from: string, to: string, attr = "points", delai = 0.25) =>
     joue ? <animate attributeName={attr} from={from} to={to} dur="0.9s" begin={`${delai}s`} fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.4 0.1 0.2 1" /> : null;
@@ -52,16 +52,16 @@ export function Porte({
     >
       <defs>
         <linearGradient id={`cd${id}`} gradientUnits="userSpaceOnUse" x1="18" y1="6" x2="94" y2="140">
-          <stop offset="0" stopColor="#F97316" />
-          <stop offset="1" stopColor="#E11D48" />
+          <stop offset="0" stopColor="#14A3AC" />
+          <stop offset="1" stopColor="#08555B" />
         </linearGradient>
         <linearGradient id={`ou${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#FFE9A8" />
           <stop offset="1" stopColor="#FFB21E" />
         </linearGradient>
         <linearGradient id={`ba${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#E11D48" />
-          <stop offset="1" stopColor="#9F1239" />
+          <stop offset="0" stopColor="#0B6B73" />
+          <stop offset="1" stopColor="#053B40" />
         </linearGradient>
       </defs>
       <rect x="26" y="16" width="60" height="118" fill={`url(#ou${id})`} />
@@ -74,7 +74,7 @@ export function Porte({
       <polygon points={depart.bas} fill={panneau} opacity={op}>
         {anim(ferme.bas, ouvert.bas)}
       </polygon>
-      <circle cx={depart.poignee[0]} cy={depart.poignee[1]} r="4.5" fill={clair ? "#E11D48" : "#FFE08A"}>
+      <circle cx={depart.poignee[0]} cy={depart.poignee[1]} r="4.5" fill={clair ? "#0B6B73" : "#FFE08A"}>
         {anim(String(ferme.poignee[0]), String(ouvert.poignee[0]), "cx")}
         {anim(String(ferme.poignee[1]), String(ouvert.poignee[1]), "cy")}
       </circle>

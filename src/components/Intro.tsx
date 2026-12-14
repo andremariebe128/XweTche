@@ -64,13 +64,13 @@ export function Intro() {
           <polygon points={F.cuir} fill="#fff" opacity=".96">
             <animate attributeName="points" from={F.cuir} to={O.cuir} dur="1s" begin="2s" {...SPLINE} />
           </polygon>
-          <polygon points={F.haut} fill="#F97316" opacity=".2">
+          <polygon points={F.haut} fill="#0B6B73" opacity=".2">
             <animate attributeName="points" from={F.haut} to={O.haut} dur="1s" begin="2s" {...SPLINE} />
           </polygon>
-          <polygon points={F.bas} fill="#F97316" opacity=".2">
+          <polygon points={F.bas} fill="#0B6B73" opacity=".2">
             <animate attributeName="points" from={F.bas} to={O.bas} dur="1s" begin="2s" {...SPLINE} />
           </polygon>
-          <circle cx={F.poignee[0]} cy={F.poignee[1]} r="4.5" fill="#E11D48">
+          <circle cx={F.poignee[0]} cy={F.poignee[1]} r="4.5" fill="#0B6B73">
             <animate attributeName="cx" from={F.poignee[0]} to={O.poignee[0]} dur="1s" begin="2s" {...SPLINE} />
             <animate attributeName="cy" from={F.poignee[1]} to={O.poignee[1]} dur="1s" begin="2s" {...SPLINE} />
           </circle>

@@ -88,12 +88,13 @@ Le mot de passe de tous les comptes de démonstration est **`Demo1234`**.
 
 ## Partie 4 — Lancer en local
 
-Deux terminaux dans le dossier du projet :
+Un seul terminal dans le dossier du projet :
 
 ```
-npm run api:dev      # API sur http://localhost:3001
-npm run dev          # site sur http://localhost:5173 (redirige /api vers l'API)
+npm run dev          # lance l'API (http://localhost:3001) ET le site (http://localhost:5173)
 ```
+
+Le terminal affiche `[api]` et `[site]` devant chaque ligne. Si vous voyez `http proxy error ... ECONNREFUSED`, c'est que l'API n'est pas démarrée (par exemple si vous avez lancé seulement `npm run dev:site`).
 
 Ouvrez http://localhost:5173.
 - Site public : `/`, `/louer`.
@@ -198,7 +199,8 @@ Ces trois points dépendent de choix qui vous appartiennent. Le code est prêt, 
 |---|---|
 | `DATABASE_URL manquant` | `.env` absent ou mal nommé (il doit s'appeler exactement `.env`) |
 | `password authentication failed` | mot de passe masqué lors de la copie : recopiez avec « Show password » |
-| Le site local affiche des erreurs réseau | l'API n'est pas lancée (`npm run api:dev`) |
+| Le site local affiche des erreurs réseau, ou le terminal montre `http proxy error ... ECONNREFUSED` | l'API n'est pas lancée. `npm run dev` démarre maintenant le site **et** l'API ensemble ; si vous lancez `npm run dev:site`, démarrez l'API à part avec `npm run api:dev` |
+| En ligne : « Le service n'est pas encore configuré » | ouvrez `https://votre-site/api/sante` : la réponse liste exactement les variables manquantes |
 | 403 « origine » en production | `APP_URL` ne correspond pas à l'adresse réelle du site |
 | Envoi de photo ou de vidéo échoue en production | store Blob privé non connecté |
 | « Le service n'est pas encore configuré » | variables `DATABASE_URL`, `SESSION_SECRET` (32+ caractères) ou `APP_URL` absentes dans Vercel : ajoutez-les puis faites *Redeploy* |

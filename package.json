@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/dev.mjs",
+    "dev:site": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -17,7 +18,7 @@
     "admin:creer": "node --env-file=.env --import tsx db/creer-admin.mjs",
     "api:dev": "node --env-file=.env --import tsx server/dev.ts",
     "typecheck:api": "tsc -p tsconfig.server.json",
-    "dev:all": "echo 'Lancez deux terminaux : npm run api:dev et npm run dev'"
+    "api:verifier": "node --env-file=.env --import tsx db/verifier.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",
