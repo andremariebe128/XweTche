@@ -88,6 +88,11 @@ export function Signalements() {
                       Annonce <Link to={`/agence/etude/${s.ref}`} className="mono">{s.ref}</Link> ·{" "}
                     </>
                   )}
+                  {s.reel && (
+                    <>
+                      Reel <Link to="/agence/reels" className="mono">{s.reel}</Link> ·{" "}
+                    </>
+                  )}
                   {s.tel ? `Contact : ${telLisible(s.tel)}` : "Anonyme"}
                   {s.assigne && ` · Suivi par ${s.assigne}`}
                 </p>

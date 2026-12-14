@@ -13,6 +13,7 @@
     "db:demo": "node --env-file=.env db/migrate.mjs --demo",
     "db:verifier": "node --env-file=.env --import tsx db/verifier.mjs",
     "db:generate-seed": "node db/generate-seed.mjs",
+    "reels:demo": "node --env-file=.env db/demo-reels.mjs",
     "admin:creer": "node --env-file=.env --import tsx db/creer-admin.mjs",
     "api:dev": "node --env-file=.env --import tsx server/dev.ts",
     "typecheck:api": "tsc -p tsconfig.server.json",

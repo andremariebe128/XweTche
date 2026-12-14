@@ -13,6 +13,14 @@ const MOTIFS_ANNONCE = [
   "Autre",
 ];
 
+const MOTIFS_REEL = [
+  "Le logement montré n'existe pas ou n'est pas celui de l'annonce",
+  "Contenu trompeur ou faux prix",
+  "Contenu choquant ou inapproprié",
+  "On m'a demandé de l'argent avant la visite",
+  "Autre",
+];
+
 const MOTIFS_GENERAL = [
   "Faux compte ou faux numéro se réclamant de Xwé Tché",
   "On m'a demandé de l'argent avant une visite",
@@ -22,15 +30,15 @@ const MOTIFS_GENERAL = [
 ];
 
 // Signalement d'une annonce (LOC-11) ou d'une usurpation de la marque (chapitre 15).
-export function Signalement({ annonce, onFermer }: { annonce?: Annonce; onFermer: () => void }) {
-  const motifs = annonce ? MOTIFS_ANNONCE : MOTIFS_GENERAL;
+export function Signalement({ annonce, reel, onFermer }: { annonce?: Annonce; reel?: { id: string; ref: string }; onFermer: () => void }) {
+  const motifs = reel ? MOTIFS_REEL : annonce ? MOTIFS_ANNONCE : MOTIFS_GENERAL;
   const [motif, setMotif] = useState("");
   const [detail, setDetail] = useState("");
   const [tel, setTel] = useState("");
   const [numero, setNumero] = useState<string | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const [enCours, setEnCours] = useState(false);
-  const detailRequis = motif === "Autre" || !annonce;
+  const detailRequis = motif === "Autre" || (!annonce && !reel);
   const valide = motif && (!detailRequis || detail.trim().length >= 10);
 
   if (numero)
@@ -42,7 +50,7 @@ export function Signalement({ annonce, onFermer }: { annonce?: Annonce; onFermer
           </span>
           <p className="gris">
             Notre équipe examine votre signalement sous 24 h.
-            {annonce ? " Si l'annonce est frauduleuse, elle est retirée immédiatement." : ""}
+            {annonce ? " Si l'annonce est frauduleuse, elle est retirée immédiatement." : reel ? " Si la vidéo est trompeuse, elle est retirée immédiatement." : ""}
             {tel ? " Nous vous recontacterons si besoin." : ""}
           </p>
           <div className="recap">
@@ -63,9 +71,11 @@ export function Signalement({ annonce, onFermer }: { annonce?: Annonce; onFermer
 
   return (
     <Feuille
-      titre={annonce ? "Signaler cette annonce" : "Signaler une arnaque ou un faux compte"}
+      titre={reel ? "Signaler ce reel" : annonce ? "Signaler cette annonce" : "Signaler une arnaque ou un faux compte"}
       soustitre={
-        annonce ? (
+        reel ? (
+          <span className="mono">Reel {reel.ref}</span>
+        ) : annonce ? (
           <>
             {TYPES[annonce.type]} · {annonce.quartier} · <span className="mono">Réf. {annonce.ref}</span>
           </>
@@ -83,7 +93,9 @@ export function Signalement({ annonce, onFermer }: { annonce?: Annonce; onFermer
           setEnCours(true);
           setErreur(null);
           try {
-            const r = await api.post<{ numero: string }>("/signalements", { motif, detail, ref: annonce?.ref, tel: tel || undefined });
+            const r = reel
+              ? await api.post<{ numero: string }>(`/reels/${reel.id}/signaler`, { motif, detail, tel: tel || undefined })
+              : await api.post<{ numero: string }>("/signalements", { motif, detail, ref: annonce?.ref, tel: tel || undefined });
             setNumero(r.numero);
           } catch (er) {
             setErreur(messageErreur(er));
@@ -112,7 +124,7 @@ export function Signalement({ annonce, onFermer }: { annonce?: Annonce; onFermer
             rows={3}
             value={detail}
             onChange={(e) => setDetail(e.target.value)}
-            placeholder={annonce ? "Ce que vous avez constaté" : "Numéro utilisé, nom affiché, lien de l'annonce…"}
+            placeholder={annonce || reel ? "Ce que vous avez constaté" : "Numéro utilisé, nom affiché, lien de l'annonce…"}
           />
           {detailRequis && <span className="aide">Au moins 10 caractères.</span>}
         </div>

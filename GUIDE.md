@@ -132,7 +132,7 @@ node --env-file=.env server/e2e.mjs
    npm run db:seed
    ```
    (Pas `db:demo` en production. Il faudra créer le premier administrateur à la main, voir partie 6.)
-5. **Photos et pièces d'identité** : dans le projet Vercel → **Storage → Create → Blob** → choisissez **Private**, connectez-le au projet. Vercel ajoute `BLOB_READ_WRITE_TOKEN` tout seul. (Sans cela, les envois de photos échouent en production.)
+5. **Photos, pièces d'identité et vidéos des Reels** : dans le projet Vercel → **Storage → Create → Blob** → choisissez **Private**, connectez-le au projet. Vercel ajoute `BLOB_READ_WRITE_TOKEN` tout seul. (Sans cela, les envois de photos et de vidéos échouent en production. Les vidéos partent directement du navigateur vers le Blob, ce qui contourne la limite de 4,5 Mo des fonctions.)
 6. Cliquez **Deploy**. Ensuite, testez `https://votre-site/api/sante` : doit répondre `{"ok":true}`.
 7. **Tâche planifiée** : `vercel.json` programme déjà `/api/cron/rappels` une fois par jour (envoi des messages en attente, rappels de liste d'attente J-30 et J-7, nettoyage des codes expirés ; les rappels de visite 2 h avant demandent un passage toutes les 15 minutes). L'offre gratuite n'autorise qu'un passage par jour ; pour toutes les 15 minutes, passez à l'offre Pro ou utilisez un service de cron externe qui appelle l'URL avec l'en-tête `Authorization: Bearer <CRON_SECRET>`.
 
@@ -173,9 +173,21 @@ Ces trois points dépendent de choix qui vous appartiennent. Le code est prêt, 
 
 ---
 
+## Reels : les courtes vidéos de logements
+
+- **Qui publie** : les membres de l'agence ayant le rôle *étude*, *terrain* ou *admin*, dans le back-office → **Reels vidéo**. Le *support* peut masquer, republier ou retirer n'importe quel reel (modération après publication).
+- **Format conseillé** : vertical, 15 à 45 secondes, MP4 ou MOV (iPhone). Limites par défaut : 90 s et 80 Mo, modifiables dans back-office → Paramètres (`reel_duree_max_s`, `reel_taille_max_mo`). Le réglage `reels_actifs` ferme toute la section sans toucher au code.
+- **Côté locataire** : `/reels` (onglets *Pour vous*, *Tendances*, *Récents*, filtre par ville), un bandeau « Reels du moment » sur l'accueil et « Ce logement en vidéo » sur chaque annonce. Aimer, commenter et enregistrer en favori demandent un compte ; regarder et partager non.
+- **Signalements** : un reel signalé apparaît dans back-office → Signalements, avec sa référence `RL-xxxx`.
+- **Tendances** : le classement mélange l'engagement (j'aime, commentaires, partages, vues) et la fraîcheur, pour que les nouveautés remontent.
+- **En local** : sans `BLOB_READ_WRITE_TOKEN`, les vidéos sont gardées dans `.stockage/` (jamais en production). `npm run reels:demo` crée 4 reels de démonstration sur une base locale (le script refuse de tourner sur Neon).
+- **À savoir** : les vidéos sont servies par l'API (lecture par plages, nécessaire sur iPhone). Si le trafic vidéo devient important, il faudra les servir par un CDN pour limiter la consommation des fonctions Vercel.
+
+---
+
 ## Partie 8 — Au quotidien
 
-- **Modifier la base** : ajoutez un fichier `db/migrations/006_xxx.sql` (jamais modifier les anciens), puis `npm run db:migrate`.
+- **Modifier la base** : ajoutez un fichier `db/migrations/007_xxx.sql` (jamais modifier les anciens), puis `npm run db:migrate`.
 - **Changer commission, délais, plafonds** : back-office → Administration → Paramètres (aucun code à toucher).
 - **Modifier les modèles de messages WhatsApp, la FAQ, le bandeau d'accueil** : back-office → Administration.
 - **Tester une nouveauté sans risque** : branche Neon `dev` + déploiement « Preview » de Vercel (une variable `DATABASE_URL` différente pour *Preview*).
@@ -188,7 +200,9 @@ Ces trois points dépendent de choix qui vous appartiennent. Le code est prêt, 
 | `password authentication failed` | mot de passe masqué lors de la copie : recopiez avec « Show password » |
 | Le site local affiche des erreurs réseau | l'API n'est pas lancée (`npm run api:dev`) |
 | 403 « origine » en production | `APP_URL` ne correspond pas à l'adresse réelle du site |
-| Envoi de photo échoue en production | store Blob privé non connecté |
+| Envoi de photo ou de vidéo échoue en production | store Blob privé non connecté |
+| « Le service n'est pas encore configuré » | variables `DATABASE_URL`, `SESSION_SECRET` (32+ caractères) ou `APP_URL` absentes dans Vercel : ajoutez-les puis faites *Redeploy* |
+| Inscription ou connexion impossible en local | lancez `npm run db:verifier` : il indique la base visée et ce qui manque |
 | Mot de passe oublié (back-office) | `npm run admin:creer -- "Nom" 01XXXXXXXX "nouveau-mot-de-passe"` |
 | Message WhatsApp jamais reçu | `WHATSAPP_PROVIDER=http` sans fournisseur configuré : regarder les journaux Vercel |
 

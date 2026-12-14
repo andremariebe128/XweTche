@@ -9,14 +9,17 @@ import "./styles/pages.css";
 import "./styles/pages-info.css";
 import "./styles/espaces.css";
 import "./styles/intro.css";
+import "./styles/animations.css";
 import { amorcerSession } from "./lib/compte";
 import { chargerContenus } from "./lib/contenus";
 import { chargerParametres } from "./lib/parametres";
+import { demarrerRevelation } from "./lib/revelation";
 
 // Au démarrage : session, réglages et contenus viennent de l'API.
 void amorcerSession();
 void chargerParametres();
 void chargerContenus();
+demarrerRevelation();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

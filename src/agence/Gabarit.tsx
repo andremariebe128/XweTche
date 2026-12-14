@@ -5,6 +5,7 @@ import {
   ExternalLink,
   FileSignature,
   Flag,
+  Clapperboard,
   History,
   Home,
   LayoutDashboard,
@@ -27,6 +28,7 @@ const MENU: [Module, string, string, LucideIcon][] = [
   ["tableau", "/agence", "Tableau de bord", LayoutDashboard],
   ["etude", "/agence/etude", "File d'étude", ClipboardCheck],
   ["annonces", "/agence/annonces", "Annonces", Home],
+  ["reels", "/agence/reels", "Reels vidéo", Clapperboard],
   ["terrain", "/agence/terrain", "Contrôles terrain", ShieldCheck],
   ["visites", "/agence/visites", "Visites et retours", CalendarDays],
   ["baux", "/agence/baux", "Baux et commissions", FileSignature],
@@ -98,7 +100,9 @@ export default function GabaritAgence() {
           </button>
         </nav>
         <main id="contenu" className="bo-contenu">
-          <Outlet />
+          <div key={pathname} className="page-anim">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

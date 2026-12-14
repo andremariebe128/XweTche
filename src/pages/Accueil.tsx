@@ -5,6 +5,7 @@ import { CoutTotal } from "../components/CoutTotal";
 import { Porte } from "../components/Marque";
 import { Photo } from "../components/Photo";
 import { Recherche } from "../components/Recherche";
+import { ReelsBandeau } from "../components/ReelsBandeau";
 import { Badge } from "../components/Statut";
 import { TYPES, slugQuartier, type Annonce } from "../data/annonces";
 import { useAnnonces, useQuartiers } from "../lib/annonces";
@@ -41,6 +42,8 @@ export default function Accueil() {
           </div>
         </div>
       </section>
+
+      <ReelsBandeau id="reels-accueil" surtitre="En vidéo" titre="Reels du moment" />
 
       <QuandPayer vedette={vedette} />
 

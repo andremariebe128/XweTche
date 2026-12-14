@@ -7,6 +7,7 @@ import ConnexionAgence, { Invitation } from "./Connexion";
 import { DossierEtude, FileEtude } from "./Etude";
 import GabaritAgence from "./Gabarit";
 import { Annonces, Baux, Terrain, Utilisateurs, Visites } from "./Operations";
+import ReelsAgence from "./Reels";
 import Tableau from "./Tableau";
 import { Acces } from "./ui";
 
@@ -26,6 +27,7 @@ export default function RoutesAgence() {
         <Route path="etude" element={<Acces module="etude"><FileEtude /></Acces>} />
         <Route path="etude/:ref" element={<Acces module="annonces"><DossierEtude /></Acces>} />
         <Route path="annonces" element={<Acces module="annonces"><Annonces /></Acces>} />
+        <Route path="reels" element={<Acces module="reels"><ReelsAgence /></Acces>} />
         <Route path="terrain" element={<Acces module="terrain"><Terrain /></Acces>} />
         <Route path="visites" element={<Acces module="visites"><Visites /></Acces>} />
         <Route path="baux" element={<Acces module="baux"><Baux /></Acces>} />

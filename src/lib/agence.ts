@@ -19,11 +19,12 @@ export const ROLES_AGENCE: Record<RoleAgence, string> = {
 
 export type Module =
   | "tableau" | "etude" | "annonces" | "terrain" | "utilisateurs" | "visites" | "baux"
-  | "signalements" | "parametres" | "messages" | "contenus" | "equipe" | "journal";
+  | "signalements" | "parametres" | "messages" | "contenus" | "equipe" | "journal" | "reels";
 
 // Rôles et permissions (BO-13) : même matrice que l'API (server/auth.ts), qui reste la source de vérité.
 export const PERMISSIONS: Record<Module, RoleAgence[]> = {
   tableau: ["etude", "terrain", "finance", "support", "admin"],
+  reels: ["etude", "terrain", "support", "admin"],
   etude: ["etude", "admin"],
   annonces: ["etude", "support", "admin"],
   terrain: ["etude", "terrain", "admin"],
@@ -124,6 +125,7 @@ export interface SignalementAgence {
   motif: string;
   detail: string;
   ref?: string;
+  reel?: string;
   tel?: string;
   statut: "nouveau" | "en-cours" | "resolu" | "rejete";
   assigne?: string;

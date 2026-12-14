@@ -7,6 +7,8 @@ import "./routes/proprietaire.js";
 import "./routes/upload.js";
 import "./routes/agence.js";
 import "./routes/agence-actions.js";
+import "./routes/reels.js";
+import "./routes/agence-reels.js";
 import "./routes/systeme.js";
 
 export async function gerer(req: Request): Promise<Response> {

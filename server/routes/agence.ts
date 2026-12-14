@@ -115,8 +115,8 @@ export async function etatAgence(m: Membre) {
          LEFT JOIN recus r ON r.paiement_id = p.id LEFT JOIN membres_agence sp ON sp.id = p.saisi_par
         WHERE b.statut <> 'annule' ORDER BY b.cree_le DESC LIMIT 1000`) : vide,
     peut(m, "signalements") ? db.query<any>(
-      `SELECT s.id, s.numero, s.cree_le, s.motif, s.detail, a.ref, s.tel, s.statut, ag.nom AS assigne, s.assigne_a, s.decision
-         FROM signalements s LEFT JOIN annonces a ON a.id = s.annonce_id LEFT JOIN membres_agence ag ON ag.id = s.assigne_a ORDER BY s.cree_le DESC LIMIT 1000`) : vide,
+      `SELECT s.id, s.numero, s.cree_le, s.motif, s.detail, a.ref, s.tel, s.statut, ag.nom AS assigne, s.assigne_a, s.decision, r.ref AS reel_ref
+         FROM signalements s LEFT JOIN annonces a ON a.id = s.annonce_id LEFT JOIN reels r ON r.id = s.reel_id LEFT JOIN membres_agence ag ON ag.id = s.assigne_a ORDER BY s.cree_le DESC LIMIT 1000`) : vide,
     peut(m, "messages") ? db.query<any>("SELECT id, nom, canal, texte FROM modeles_message ORDER BY nom, canal") : vide,
     peut(m, "journal") ? db.query<any>("SELECT id, cree_le, auteur, role, action, cible FROM journal_audit ORDER BY id DESC LIMIT 500") : vide,
     peut(m, "contenus") ? db.query<any>("SELECT type, theme, theme_titre, titre, texte, ordre, statut FROM contenus_editoriaux WHERE type IN ('faq','banniere') ORDER BY theme, ordre") : vide,
@@ -148,7 +148,7 @@ export async function etatAgence(m: Membre) {
       paiement: x.paiement_id ? { id: x.paiement_id, moyen: OPERATEURS[x.moyen], date: iso(x.confirme_le), recu: x.numero ?? "", transaction: x.reference_externe ?? "", saisiPar: x.saisi_par ?? undefined } : undefined,
     })),
     signalements: signalements.rows.map((x) => ({
-      id: x.id, numero: x.numero, date: iso(x.cree_le), motif: x.motif, detail: x.detail, ref: x.ref ?? undefined, tel: x.tel ?? undefined, statut: tiret(x.statut),
+      id: x.id, numero: x.numero, date: iso(x.cree_le), motif: x.motif, detail: x.detail, ref: x.ref ?? undefined, reel: x.reel_ref ?? undefined, tel: x.tel ?? undefined, statut: tiret(x.statut),
       assigne: x.assigne ?? undefined, assigneId: x.assigne_a ?? undefined, decision: x.decision ?? undefined,
     })),
     modeles: modeles.rows.map((x) => ({ id: x.id, nom: x.nom, canal: canal(x.canal), texte: x.texte })),

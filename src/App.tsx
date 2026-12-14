@@ -13,6 +13,7 @@ import Deposer from "./pages/Deposer";
 import { CommentCaMarche, Confiance, Proprietaires } from "./pages/Editoriales";
 import MonEspace from "./pages/MonEspace";
 import Recu from "./pages/Recu";
+import Reels from "./pages/Reels";
 import Introuvable from "./pages/Introuvable";
 import Legal from "./pages/Legal";
 import Louer from "./pages/Louer";
@@ -45,7 +46,9 @@ function Gabarit() {
       <Banniere />
       <Entete />
       <main id="contenu">
-        <Outlet />
+        <div key={pathname} className="page-anim">
+          <Outlet />
+        </div>
       </main>
       <Pied />
     </>
@@ -67,7 +70,9 @@ function GabaritEspace() {
       </a>
       <Entete espace />
       <main id="contenu" className="espace">
-        <Outlet />
+        <div key={pathname} className="page-anim">
+          <Outlet />
+        </div>
       </main>
       <PiedEspace />
     </>
@@ -101,6 +106,8 @@ export default function App() {
         ))}
         <Route path="*" element={<Introuvable />} />
       </Route>
+      <Route path="reels" element={<Reels />} />
+      <Route path="reels/:id" element={<Reels />} />
       <Route
         path="agence/*"
         element={

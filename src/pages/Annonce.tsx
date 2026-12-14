@@ -6,6 +6,7 @@ import { CoutTotal } from "../components/CoutTotal";
 import { EQUIPEMENTS } from "../components/Equipements";
 import { Photo } from "../components/Photo";
 import { FondCarte } from "../components/PlanQuartier";
+import { ReelsBandeau } from "../components/ReelsBandeau";
 import { Reservation } from "../components/Reservation";
 import { Signalement } from "../components/Signalement";
 import { BadgeAnnonce } from "../components/Statut";
@@ -205,6 +206,8 @@ export default function Annonce() {
           </aside>
         </div>
       </div>
+
+      <ReelsBandeau id="reels-annonce" titre="Ce logement en vidéo" annonce={annonce.ref} onglet="recents" />
 
       {/* 8. Bouton principal fixé en bas d'écran (mobile) */}
       <div className="barre-action">

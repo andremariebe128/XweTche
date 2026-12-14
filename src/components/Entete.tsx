@@ -12,6 +12,7 @@ const LIENS: Record<Role | "visiteur", { site: Lien[]; espace: Lien[] }> = {
   visiteur: {
     site: [
       ["/louer", "Louer"],
+      ["/reels", "Reels"],
       ["/comment-ca-marche", "Comment ça marche"],
       ["/proprietaires", "Propriétaires"],
       ["/confiance", "Confiance et sécurité"],
@@ -21,12 +22,14 @@ const LIENS: Record<Role | "visiteur", { site: Lien[]; espace: Lien[] }> = {
   locataire: {
     site: [
       ["/louer", "Louer"],
+      ["/reels", "Reels"],
       ["/comment-ca-marche", "Comment ça marche"],
       ["/confiance", "Confiance et sécurité"],
       ["/aide", "Aide"],
     ],
     espace: [
       ["/louer", "Chercher un logement"],
+      ["/reels", "Reels"],
       ["/mon-espace", "Mon espace"],
       ["/aide", "Aide"],
     ],

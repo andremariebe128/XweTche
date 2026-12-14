@@ -5,11 +5,12 @@ import { cookie, erreur, type Ctx } from "./http.js";
 export type RoleAgence = "etude" | "terrain" | "finance" | "support" | "admin";
 export type Module =
   | "tableau" | "etude" | "annonces" | "terrain" | "utilisateurs" | "visites" | "baux"
-  | "signalements" | "parametres" | "messages" | "contenus" | "equipe" | "journal";
+  | "signalements" | "parametres" | "messages" | "contenus" | "equipe" | "journal" | "reels";
 
 // Même matrice que src/lib/agence.ts (BO-13) : l'API est la source de vérité, le front ne fait que masquer.
 export const PERMISSIONS: Record<Module, RoleAgence[]> = {
   tableau: ["etude", "terrain", "finance", "support", "admin"],
+  reels: ["etude", "terrain", "support", "admin"],
   etude: ["etude", "admin"],
   annonces: ["etude", "support", "admin"],
   terrain: ["etude", "terrain", "admin"],
