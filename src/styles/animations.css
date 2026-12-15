@@ -30,3 +30,9 @@
 /* Squelettes de chargement : balayage de lumière */
 .squelette { background-image: linear-gradient(100deg, var(--neutre-fond) 30%, #f8f8fa 50%, var(--neutre-fond) 70%); background-size: 200% 100%; animation: squelette 1.4s linear infinite; }
 @keyframes squelette { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+/* Souris : les rangées qui défilent à l'horizontale montrent une fine barre, pour qu'on voie qu'elles bougent */
+@media (hover: hover) and (pointer: fine) {
+  .pastilles:not(.pastilles--multi), .reels__villes { scrollbar-width: thin; scrollbar-color: var(--bord) transparent; }
+  .pastilles:not(.pastilles--multi) { padding-bottom: 6px; }
+}

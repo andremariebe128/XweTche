@@ -186,6 +186,21 @@ Ces trois points dépendent de choix qui vous appartiennent. Le code est prêt, 
 
 ---
 
+## Données de test : 50 logements, photos et reels
+
+```
+npm run demo:donnees -- --oui     # ajoute 50 logements, leurs photos, 12 reels, des j'aime et des commentaires
+npm run demo:nettoyer -- --oui    # retire tout ce que la commande précédente a créé
+```
+
+- Sur une base locale, `--oui` n'est pas nécessaire. Sur Neon, il est exigé : le script affiche la base visée avant d'écrire quoi que ce soit.
+- Tout est repérable : annonces `XT-5001` et suivantes, reels dont la vidéo est dans `reels/demo/`, comptes fictifs `01901…` (propriétaires) et `01902…` (locataires). Le nettoyage ne touche à rien d'autre.
+- Les photos sont des illustrations générées par le script (aucune photo réelle). Elles donnent aussi leur image aux 9 annonces de démonstration d'origine.
+- Les fichiers vont dans `.stockage/` en local. Pour que les photos et vidéos apparaissent **sur le site en ligne**, mettez temporairement `BLOB_READ_WRITE_TOKEN` dans votre `.env` avant de lancer le script : les fichiers partent alors dans le Blob de Vercel.
+- Le script peut être relancé sans risque : ce qui existe déjà n'est pas recréé. `-- --n=80` change le nombre de logements.
+
+---
+
 ## Partie 8 — Au quotidien
 
 - **Modifier la base** : ajoutez un fichier `db/migrations/007_xxx.sql` (jamais modifier les anciens), puis `npm run db:migrate`.

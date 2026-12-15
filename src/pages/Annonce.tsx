@@ -60,6 +60,7 @@ export default function Annonce() {
               libelle={`Photo ${photo + 1} sur ${n}, ${annonce.photos[photo].toLowerCase()}`}
               graine={photo}
               ratio="4 / 3"
+              src={annonce.images?.[photo]}
             />
             <span className="galerie__badge">
               <BadgeAnnonce annonce={annonce} surPhoto avecDate />
@@ -79,7 +80,7 @@ export default function Annonce() {
               const i = (photo + d) % n;
               return (
                 <button key={d} type="button" onClick={() => setPhoto(i)} aria-label={`Voir la photo ${i + 1}`}>
-                  <Photo libelle={annonce.photos[i]} graine={i} />
+                  <Photo libelle={annonce.photos[i]} graine={i} src={annonce.images?.[i]} />
                 </button>
               );
             })}

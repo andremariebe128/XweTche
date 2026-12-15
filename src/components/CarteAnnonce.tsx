@@ -13,7 +13,7 @@ export function CarteAnnonce({ annonce, index = 0 }: { annonce: Annonce; index?:
   return (
     <article className="carte carte-annonce">
       <Link to={`/annonce/${annonce.slug}`} className="carte-annonce__lien">
-        <Photo libelle={`${TYPES[annonce.type]} à ${annonce.quartier}, photo 1`} graine={index}>
+        <Photo libelle={`${TYPES[annonce.type]} à ${annonce.quartier}, photo 1`} graine={index} src={annonce.images?.[0]}>
           <span className="carte-annonce__badge">
             <BadgeAnnonce annonce={annonce} surPhoto />
           </span>

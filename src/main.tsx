@@ -13,6 +13,7 @@ import "./styles/animations.css";
 import { amorcerSession } from "./lib/compte";
 import { chargerContenus } from "./lib/contenus";
 import { chargerParametres } from "./lib/parametres";
+import { demarrerDefilementHorizontal } from "./lib/defilementHorizontal";
 import { demarrerRevelation } from "./lib/revelation";
 
 // Au démarrage : session, réglages et contenus viennent de l'API.
@@ -20,6 +21,7 @@ void amorcerSession();
 void chargerParametres();
 void chargerContenus();
 demarrerRevelation();
+demarrerDefilementHorizontal();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
